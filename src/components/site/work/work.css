@@ -74,13 +74,13 @@
 }
 
 /* ---- case page ---- */
-.case-back { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; margin-top: 24px; }
+.case-back { display: inline-flex; align-items: center; gap: 0.6em; min-height: 44px; color: var(--muted); font-family: var(--mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; margin-top: 24px; }
 .case-back:hover { color: var(--ink); }
 .case-head { padding-top: clamp(16px, 3vw, 32px); padding-bottom: clamp(28px, 4vw, 48px); display: flex; flex-direction: column; gap: 10px; }
 .case-idx { margin: 0; font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; color: var(--muted); text-transform: uppercase; }
 .case-head h1 { font-size: clamp(44px, 9vw, 120px); line-height: 1.06; padding: 0.12em 0 0.14em; letter-spacing: -0.02em; margin: 0; overflow-wrap: break-word; text-wrap: balance; }
 .case-line { margin: 0; font-size: clamp(18px, 2vw, 22px); color: var(--muted); max-width: 52ch; line-height: 1.55; }
-.case-visit { align-self: flex-start; display: inline-flex; align-items: center; min-height: 44px; margin-top: 6px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); line-height: 1.2; }
+.case-visit { align-self: flex-start; display: inline-flex; align-items: center; gap: 0.35em; min-height: 44px; margin-top: 6px; color: var(--ink); text-decoration: none; border-bottom: 1px solid var(--line-strong); line-height: 1.2; }
 .case-visit:hover { border-color: var(--ink); }
 
 .case-div { display: block; margin: clamp(24px, 4vw, 48px) 0; overflow: hidden; }
