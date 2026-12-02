@@ -24,10 +24,10 @@ export const MARKETING_WHATSAPP_MESSAGE =
  * wa.me link with the message prefilled, or null if the number above is ever
  * cleared. Callers must handle null.
  */
-export function whatsappHref(): string | null {
+export function whatsappHref(message: string = MARKETING_WHATSAPP_MESSAGE): string | null {
   const number = MARKETING_WHATSAPP_NUMBER.replace(/\D/g, "");
   if (!number) return null;
-  return `https://wa.me/${number}?text=${encodeURIComponent(MARKETING_WHATSAPP_MESSAGE)}`;
+  return `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
 }
 
 /**

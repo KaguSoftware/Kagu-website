@@ -29,6 +29,7 @@ export function AsciiReveal({
   vignette = false,
   mode,
   fontSize = 5,
+  live = false,
   className = "",
 }: {
   src: string;
@@ -41,13 +42,15 @@ export function AsciiReveal({
   mode?: "auto" | "tone" | "lines";
   /** CSS px per glyph; smaller = more detail */
   fontSize?: number;
+  /** the ASCII keeps moving at rest (flicker + a drifting band of light) instead of being drawn once */
+  live?: boolean;
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
   const [wanted, setWanted] = useState(false);
   const [active, setActive] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const program = useMemo(() => imageProgram(src, { vignette, fit, mode }), [src, vignette, fit, mode]);
+  const program = useMemo(() => imageProgram(src, { vignette, fit, mode, live }), [src, vignette, fit, mode, live]);
   const size = useMemo(() => () => fontSize, [fontSize]);
 
   useEffect(() => {
@@ -105,7 +108,8 @@ export function AsciiReveal({
       <AsciiField
         program={program}
         fontSize={size}
-        still
+        still={!live}
+        fps={20}
         maxCells={16000}
         fontWeight={400}
         lineHeight={1.15}

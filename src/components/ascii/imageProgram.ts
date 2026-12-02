@@ -8,7 +8,7 @@
   wide box blur), a mid-tone lift and an optional vignette (portraits).
 */
 import type { FieldGrid, FieldProgram } from "./AsciiField";
-import { MONO_PALETTE, clamp01, shade, smooth } from "./noise";
+import { MONO_PALETTE, clamp01, h3, shade, smooth } from "./noise";
 
 export type ImageOpts = {
   /** darken the frame edges so a centred subject carries it (portraits) */
@@ -18,6 +18,8 @@ export type ImageOpts = {
   thumb?: 64 | 96 | 128 | 256;
   /** "tone" photos · "lines" edge-traced · "auto" (default): lines when the image is mostly bright */
   mode?: "auto" | "tone" | "lines";
+  /** keep moving: glyphs flicker between neighbours and a soft band of light drifts across */
+  live?: boolean;
 };
 
 export function thumbUrl(src: string, w = 128): string {
@@ -138,7 +140,7 @@ function lineArt(raw: Float32Array, tone: Float32Array, cols: number, rows: numb
 
 /** Still image → ASCII (drawn once; repaints itself when the thumbnail lands). */
 export function imageProgram(src: string, opts: ImageOpts = {}): () => FieldProgram {
-  const { vignette = false, fit = "cover", thumb = 128 } = opts;
+  const { vignette = false, fit = "cover", thumb = 128, live = false } = opts;
   // portraits (vignette) always keep full tone
   const mode = opts.mode ?? (vignette ? "tone" : "auto");
   return () => {
@@ -171,12 +173,36 @@ export function imageProgram(src: string, opts: ImageOpts = {}): () => FieldProg
           img.src = thumbUrl(src, thumb);
         } else sample(g);
       },
-      frame(g) {
+      frame(g, t) {
         if (!lum || lum.length !== g.cols * g.rows) {
           g.ch.fill(32);
           return;
         }
-        for (let i = 0; i < lum.length; i++) put(g, i, Math.pow(lum[i], 1.1));
+        if (!live) {
+          for (let i = 0; i < lum.length; i++) put(g, i, Math.pow(lum[i], 1.1));
+          return;
+        }
+        // live: glyphs flicker (a few ramp steps either way), brightness breathes, and a soft
+        // diagonal band of light sweeps across; dark background cells stay dark
+        const { cols, rows } = g;
+        const tick = Math.floor(t * 9);
+        const span = cols + rows * 0.8 + 60;
+        const bandAt = ((t * 16) % span) - 30;
+        for (let y = 0; y < rows; y++) {
+          for (let x = 0; x < cols; x++) {
+            const i = y * cols + x;
+            const base = lum[i];
+            if (base < 0.06) {
+              put(g, i, base);
+              continue;
+            }
+            const d = x + y * 0.8 - bandAt;
+            const band = Math.exp(-(d * d) / 260) * 0.2;
+            const breathe = Math.sin(t * 1.3 + x * 0.17 + y * 0.29) * 0.04;
+            const flick = (h3(x, y, tick) - 0.5) * 0.2;
+            put(g, i, Math.pow(clamp01(base + flick * (0.4 + base) + breathe + band), 1.1));
+          }
+        }
       },
     };
   };

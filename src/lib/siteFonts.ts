@@ -1,4 +1,4 @@
-import { Geist, JetBrains_Mono, Maname, Newsreader } from "next/font/google";
+import { Geist, JetBrains_Mono, Maname, Newsreader, Vazirmatn } from "next/font/google";
 
 /* Public-site fonts. Shared by the (site) layout and the root not-found page. */
 const newsreader = Newsreader({
@@ -31,4 +31,12 @@ const geist = Geist({
   display: "swap",
 });
 
-export const siteFontVars = `${newsreader.variable} ${maname.variable} ${jetbrains.variable} ${geist.variable}`;
+/* Persian and Arabic (RTL locales): covers both scripts, variable weight. */
+const vazirmatn = Vazirmatn({
+  variable: "--font-arabic",
+  subsets: ["arabic", "latin"],
+  display: "swap",
+  preload: false, // only fa/ar pages use it
+});
+
+export const siteFontVars = `${newsreader.variable} ${maname.variable} ${jetbrains.variable} ${geist.variable} ${vazirmatn.variable}`;

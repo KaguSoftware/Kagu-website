@@ -27,7 +27,7 @@
   color: var(--muted);
 }
 .hlabel span {
-  margin-right: 14px;
+  margin-inline-end: 14px;
   color: var(--ink);
 }
 
@@ -49,8 +49,11 @@
   transition: padding 0.3s, background 0.3s;
 }
 .row:hover {
-  padding-left: 12px;
+  padding-inline-start: 12px;
   background: linear-gradient(90deg, rgba(255, 255, 255, 0.04), transparent 60%);
+}
+[dir="rtl"] .row:hover {
+  background: linear-gradient(270deg, rgba(255, 255, 255, 0.04), transparent 60%);
 }
 .row__num {
   font-family: var(--mono);
@@ -99,13 +102,17 @@
   outline-offset: 4px;
   transition: outline-color 0.3s, border-color 0.3s;
 }
-.row__thumb .row__ascii {
-  position: absolute;
-  inset: 0;
+/* the device mockups (phone / monitor) are shared with /work: see site/mock.css */
+.row__thumb {
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border-color: transparent;
+  outline: 0;
 }
 .row:hover .row__thumb {
-  border-color: var(--muted);
-  outline-color: var(--line-strong);
+  border-color: transparent;
+  outline-color: transparent;
 }
 .row__arr {
   width: 40px;
@@ -167,7 +174,7 @@
     display: none;
   }
   .row:hover {
-    padding-left: 0;
+    padding-inline-start: 0;
   }
 }
 
@@ -234,3 +241,4 @@
 .mail:hover {
   border-color: var(--ink);
 }
+

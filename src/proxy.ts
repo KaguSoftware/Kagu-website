@@ -1,12 +1,26 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import createIntlMiddleware from "next-intl/middleware";
 import type { Database } from "@/lib/supabase/database.types";
+import { routing } from "@/i18n/routing";
+
+const intl = createIntlMiddleware(routing);
 
 /**
  * Renamed from `middleware` (deprecated) → `proxy` in this Next.js version.
- * Refreshes the Supabase auth session on every matched request and guards /admin/*.
+ * - /admin/*: refreshes the Supabase auth session and guards the CMS.
+ * - everything else: next-intl locale routing (English at the root, /tr, /fa,
+ *   /ar prefixed; Accept-Language + NEXT_LOCALE cookie detection).
  */
 export async function proxy(request: NextRequest) {
+  const { pathname } = request.nextUrl;
+  if (pathname !== "/admin" && !pathname.startsWith("/admin/")) {
+    return intl(request);
+  }
+  return adminProxy(request);
+}
+
+async function adminProxy(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient<Database>(
@@ -58,6 +72,7 @@ export async function proxy(request: NextRequest) {
 }
 
 export const config = {
-  // Run on admin routes only; skip static assets and Next internals.
-  matcher: ["/admin/:path*"],
+  // Every page route; skip API, Next internals, Vercel internals and files with
+  // an extension (static assets, robots.txt, sitemap.xml, icons, OG images).
+  matcher: ["/((?!api|_next|_vercel|opengraph-image|twitter-image|.*\\..*).*)"],
 };

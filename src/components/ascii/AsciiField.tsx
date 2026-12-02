@@ -51,7 +51,8 @@ export type FieldProgram = {
   palette: string[];
   /** called after every (re)size, before the next frame */
   resize?(g: FieldGrid, narrow: boolean): void;
-  frame(g: FieldGrid, t: number, input: FieldInput): void;
+  /** return true when the picture is final: the loop stops until the next resize */
+  frame(g: FieldGrid, t: number, input: FieldInput): boolean | void;
 };
 
 type Props = {
@@ -242,14 +243,16 @@ export function AsciiField({
       raf = 0;
       if (!running) return;
       raf = requestAnimationFrame(step);
+      if (document.documentElement.hasAttribute("data-fx-paused")) return; // a card is open: freeze the background
       const cap = narrow ? Math.min(30, optsRef.current.fps) : optsRef.current.fps;
       if (now - last < 1000 / cap - 2) return;
       last = now;
       input.ext = optsRef.current.control?.current ?? {};
       const t = (now - t0) / 1000;
       input.clicks = input.clicks.filter((c) => t - c.t < 3);
-      prog.frame(grid, t, input);
+      const done = prog.frame(grid, t, input);
       paint();
+      if (done === true) stop();
     };
 
     const still = () => {

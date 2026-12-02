@@ -9,37 +9,30 @@
   layers; a slow interval mirrors live values into the glass readout.
 */
 import { useEffect, useRef } from "react";
+import { useTranslations } from "next-intl";
 import { NavLink } from "@/components/site/NavLink";
 import { GlAsciiField } from "@/components/ascii/gl/GlAsciiField";
 import { logoProgram } from "@/components/ascii/logoProgram";
 import "./ascii-hero.css";
 
-const GROUPS = [
-  { title: "Apps", text: "Phone, tablet, computer." },
-  { title: "Platforms", text: "Run your business." },
-  { title: "Hosting", text: "Handled for you." },
-  { title: "AI", text: "Smart helpers." },
-] as const;
+/* labels live in messages: home.hero.groups.<key>.title / .text */
+const GROUPS = ["apps", "platforms", "hosting", "ai"] as const;
 
 const clamp = (v: number) => (v < 0 ? 0 : v > 1 ? 1 : v);
 const easeOut = (t: number) => 1 - Math.pow(1 - t, 3);
 const fontSize = (w: number) => (w < 760 ? 8 : w < 1500 ? 9 : 10);
-const deg = (n: number) => `${n < 0 ? "−" : "+"}${String(Math.round(Math.abs(n))).padStart(2, "0")}°`;
 
 export function AsciiHero() {
+  const t = useTranslations("home.hero");
   const heroRef = useRef<HTMLElement>(null);
   const textRef = useRef<HTMLDivElement>(null);
-  const cardRef = useRef<HTMLDivElement>(null);
   const rowsRef = useRef<HTMLDivElement>(null);
-  const yawRef = useRef<HTMLElement>(null);
-  const sunRef = useRef<HTMLElement>(null);
   const control = useRef<Record<string, number>>({ k: 0 });
 
   useEffect(() => {
     const hero = heroRef.current;
     if (!hero) return;
     const text = textRef.current;
-    const card = cardRef.current;
     const rows = Array.from(rowsRef.current?.children ?? []) as HTMLElement[];
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     let queued = false;
@@ -68,7 +61,6 @@ export function AsciiHero() {
         text.style.transform = reduce ? "" : `translate3d(0,${-t * 48}px,0)`;
         text.style.pointerEvents = t > 0.6 ? "none" : "";
       }
-      if (card) card.style.opacity = String(1 - clamp(p / 0.18));
       rows.forEach((row, i) => {
         const e = reduce ? (p > 0.2 ? 1 : 0) : easeOut(clamp((p - 0.2 - i * 0.08) / 0.32));
         row.style.opacity = String(e);
@@ -83,19 +75,12 @@ export function AsciiHero() {
         raf = requestAnimationFrame(paint);
       }
     };
-    const readout = window.setInterval(() => {
-      const c = control.current;
-      if (yawRef.current && c.yaw !== undefined) yawRef.current.textContent = deg(c.yaw);
-      if (sunRef.current && c.sun !== undefined) sunRef.current.textContent = deg(c.sun);
-    }, 150);
-
     paint();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
     mq.addEventListener("change", onScroll);
     return () => {
       cancelAnimationFrame(raf);
-      window.clearInterval(readout);
       document.documentElement.classList.remove("hero-under-header");
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
@@ -121,37 +106,30 @@ export function AsciiHero() {
         <div className="ahero__veil" aria-hidden="true" />
 
         <div className="ahero__text site-wrap" ref={textRef}>
-          <p className="ahero__eyebrow">Kagu Software, Istanbul</p>
-          <h1>Software, done right.</h1>
+          <p className="ahero__eyebrow">{t("eyebrow")}</p>
+          <h1>{t("title")}</h1>
           <div className="ahero__foot">
-            <p className="ahero__sub">Websites, apps and AI. Built properly, and looked after.</p>
+            <p className="ahero__sub">{t("sub")}</p>
             <div className="ahero__acts">
               <NavLink className="site-btn" href="/contact">
-                Let&rsquo;s talk
+                {t("ctaTalk")}
               </NavLink>
               <NavLink className="site-btn site-btn--ghost" href="/work">
-                Our work
+                {t("ctaWork")}
               </NavLink>
             </div>
           </div>
         </div>
 
-        <div className="ahero__card glass" ref={cardRef} aria-hidden="true">
-          <span className="ahero__card-k">Fig. 01: The mark</span>
-          <span>
-            Ray-traced in characters, live. Turn <b ref={yawRef}>+00°</b> · Light <b ref={sunRef}>+00°</b>
-          </span>
-        </div>
-
         <div className="ahero__rise site-wrap">
           <div className="ahero__rows" ref={rowsRef}>
             {GROUPS.map((g, i) => (
-              <NavLink key={g.title} className="ahero__row" href="/work">
+              <NavLink key={g} className="ahero__row" href="/work">
                 <span className="ahero__idx" aria-hidden="true">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <span className="ahero__word">{g.title}</span>
-                <span className="ahero__line">{g.text}</span>
+                <span className="ahero__word">{t(`groups.${g}.title`)}</span>
+                <span className="ahero__line">{t(`groups.${g}.text`)}</span>
               </NavLink>
             ))}
           </div>

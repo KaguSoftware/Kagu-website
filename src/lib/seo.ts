@@ -18,7 +18,57 @@ export const SITE_NAME = "Kagu";
 export const CONTENT_UPDATED = "2026-07-10";
 export const CONTENT_PUBLISHED = "2026-07-10";
 
-export type PageLang = "en" | "tr";
+export type PageLang = "en" | "tr" | "fa" | "ar";
+
+const OG_LOCALE: Record<PageLang, string> = { en: "en_US", tr: "tr_TR", fa: "fa_IR", ar: "ar_AR" };
+const LOCALES: readonly PageLang[] = ["en", "tr", "fa", "ar"];
+
+/** Path of a localized page in a given locale: English at the root, others prefixed. */
+export function localePath(path: string, locale: PageLang): string {
+  if (locale === "en") return path;
+  return path === "/" ? `/${locale}` : `/${locale}${path}`;
+}
+
+/** hreflang map for a page that exists in every locale (x-default = English). */
+export function localeAlternates(path: string): Record<string, string> {
+  const languages: Record<string, string> = {};
+  for (const l of LOCALES) languages[l] = localePath(path, l);
+  languages["x-default"] = path;
+  return languages;
+}
+
+/**
+ * Metadata for a page translated into every locale: canonical is this locale's
+ * own URL, hreflang lists all four. `path` is the unprefixed (English) path.
+ */
+export function localizedMetadata({
+  title,
+  description,
+  path,
+  locale,
+}: {
+  title: string;
+  description: string;
+  path: string;
+  locale: PageLang;
+}): Metadata {
+  const url = localePath(path, locale);
+  return {
+    title,
+    description,
+    alternates: { canonical: url, languages: localeAlternates(path) },
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: SITE_NAME,
+      type: "website",
+      locale: OG_LOCALE[locale],
+      alternateLocale: LOCALES.filter((l) => l !== locale).map((l) => OG_LOCALE[l]),
+    },
+    twitter: { card: "summary_large_image", title, description },
+  };
+}
 
 export function absoluteUrl(path: string): string {
   return `${SITE_URL}${path === "/" ? "" : path}`;
@@ -68,7 +118,7 @@ export function pageMetadata({
       url: path,
       siteName: SITE_NAME,
       type: "website",
-      locale: lang === "tr" ? "tr_TR" : "en_US",
+      locale: OG_LOCALE[lang],
     },
     twitter: {
       card: "summary_large_image",

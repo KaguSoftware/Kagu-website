@@ -220,7 +220,7 @@ export function CtaBand({ title, href, label, secondaryHref, secondaryLabel }: C
             <span aria-hidden="true">&rarr;</span>
           </NavLink>
           {secondaryHref && secondaryLabel ? (
-            <NavLink href={secondaryHref} className="seo-a seo-cta__2">
+            <NavLink href={secondaryHref} className="site-btn">
               {secondaryLabel} <span aria-hidden="true">&rarr;</span>
             </NavLink>
           ) : null}

@@ -20,78 +20,20 @@ export interface ProductGroup {
   more: GroupMore;
 }
 
-export const groups: ProductGroup[] = [
-  {
-    id: "apps",
-    title: "Apps",
-    line: "Phone, tablet, computer.",
-    tags: ["Phone", "iPad", "Mac", "Windows", "Shop tills"],
-    piece: "wing",
-    more: {
-      intro: "One team, every screen.",
-      items: [
-        { title: "iPhone and iPad", text: "Apps people keep on their home screen." },
-        { title: "Mac and Windows", text: "Desktop tools for the office or the shop." },
-        { title: "Shop tills", text: "Sell, print and take payment on one screen." },
-        { title: "Screens that feel alive", text: "Fast, smooth front-end with motion that feels right." },
-      ],
-      note: "We design it too.",
-    },
-  },
-  {
-    id: "platforms",
-    title: "Platforms",
-    line: "Run your business.",
-    tags: ["CRM", "Online shops", "Bookings", "Stock", "Admin tools", "Dashboards"],
-    piece: "ribbon",
-    more: {
-      intro: "The system behind your business.",
-      items: [
-        { title: "Online shops", text: "Sell on your own site, with your own look." },
-        { title: "Bookings", text: "Let people book and pay without a phone call." },
-        { title: "Customers", text: "A CRM that keeps every chat and order in one place." },
-        { title: "Stock and orders", text: "Know what you have and what to reorder." },
-        { title: "Admin tools and dashboards", text: "A control panel made for your team." },
-      ],
-      note: "Built around how you work, not from a template.",
-    },
-  },
-  {
-    id: "hosting",
-    title: "Hosting",
-    line: "Handled for you.",
-    tags: ["Supabase", "Vercel", "Your own servers", "Moving old systems", "Upkeep"],
-    piece: "fold",
-    emptyNote: "We host it and keep it running.",
-    more: {
-      intro: "We keep it running.",
-      items: [
-        { title: "Supabase and Vercel", text: "Fast, safe, and easy to grow." },
-        { title: "Your own servers", text: "Self-host it if you want to own everything." },
-        { title: "Moving old systems", text: "Bring old software somewhere new, with your data." },
-        { title: "Upkeep", text: "Updates, backups, and someone to call." },
-      ],
-      note: "Everything we build can be self-hosted or run on Supabase.",
-    },
-  },
-  {
-    id: "ai",
-    title: "AI",
-    line: "Smart helpers.",
-    tags: ["Chatbots", "Search your files", "Automation"],
-    piece: "all",
-    more: {
-      intro: "Helpers that do the boring bits.",
-      items: [
-        { title: "Chat helpers", text: "Answer customers on your site, any time." },
-        { title: "Search your files", text: "Ask a question, get the answer from your own documents." },
-        { title: "Automation", text: "Forms, emails and reports done for you." },
-        { title: "AI inside your app", text: "Smart features, added only where they help." },
-      ],
-      note: "You stay in charge. The helper does the legwork.",
-    },
-  },
+/* Text for each group lives in messages (work.groups.<id>); only the
+   structure is here. Build the localized list with localizeGroups(t.raw("groups")). */
+const groupPieces: { id: GroupId; piece: GroupPiece }[] = [
+  { id: "apps", piece: "wing" },
+  { id: "platforms", piece: "ribbon" },
+  { id: "hosting", piece: "fold" },
+  { id: "ai", piece: "all" },
 ];
+
+export type GroupCopy = Omit<ProductGroup, "id" | "piece">;
+
+export function localizeGroups(copy: Record<GroupId, GroupCopy>): ProductGroup[] {
+  return groupPieces.map(({ id, piece }) => ({ id, piece, ...copy[id] }));
+}
 
 const caseGroupMap: Record<string, GroupId> = {
   four: "apps",
@@ -106,17 +48,11 @@ export const caseGroup: Record<string, GroupId> = new Proxy(caseGroupMap, {
   get: (t, k) => (typeof k === "string" ? (t[k] ?? "platforms") : undefined),
 });
 
-export const caseOneLiner: Record<string, string> = {
-  "sabrina-turizm": "Tours, booked online.",
-  upperdeck: "A menu you order from.",
-  genbuzz: "AI writes the paperwork.",
-  "vize-makinesi": "Visa rules, made simple.",
-  four: "Our own iPhone app.",
-};
-
-/** Known one-liner, else first sentence of the lede cut to ~6 words. */
-export function oneLiner(c: { slug: string; lede: string }): string {
-  const known = caseOneLiner[c.slug];
+/**
+ * Hand-written one-liner (messages "oneLiners.<slug>", passed in as `known`),
+ * else the first sentence of the (English) lede cut to ~6 words.
+ */
+export function oneLiner(c: { slug: string; lede: string }, known?: string): string {
   if (known) return known;
   const first = (c.lede.split(/(?<=[.!?])\s/)[0] ?? "").trim().replace(/[.!?]+$/, "");
   const words = first.split(/\s+/).filter(Boolean);

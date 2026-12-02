@@ -1,11 +1,13 @@
 "use client";
 
 import { forwardRef, useEffect, useId, useRef, type CSSProperties, type RefObject } from "react";
+import { useTranslations } from "next-intl";
 import { NavLink } from "@/components/site/NavLink";
 import { AsciiBanner, AsciiBlock } from "@/components/ascii/AsciiBlock";
 import { rule } from "@/components/ascii/asciiArt";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
 import { menuItems, FALLBACK_EMAIL } from "./navItems";
+import { LocaleSwitcher } from "@/components/site/LocaleSwitcher";
 
 /*
   Full-screen black menu sheet + the 2-line button that morphs to an X.
@@ -21,12 +23,13 @@ export const MenuButton = forwardRef<
   HTMLButtonElement,
   { open: boolean; onToggle: () => void }
 >(function MenuButton({ open, onToggle }, ref) {
+  const t = useTranslations("nav");
   return (
     <button
       ref={ref}
       type="button"
       className="site-menu-btn"
-      aria-label={open ? "Close menu" : "Open menu"}
+      aria-label={open ? t("closeMenu") : t("openMenu")}
       aria-expanded={open}
       aria-controls={MENU_ID}
       onClick={onToggle}
@@ -46,6 +49,7 @@ export function MobileNav({
   onClose: () => void;
   triggerRef: RefObject<HTMLButtonElement | null>;
 }) {
+  const t = useTranslations("nav");
   const pathname = usePathname();
   const sheetRef = useRef<HTMLDivElement>(null);
   const labelId = useId();
@@ -116,9 +120,9 @@ export function MobileNav({
       inert={!open}
     >
       <span id={labelId} className="site-sr">
-        Site menu
+        {t("siteMenu")}
       </span>
-      <nav aria-label="Menu" className="site-sheet__nav">
+      <nav aria-label={t("menuAria")} className="site-sheet__nav">
         {menuItems.map((item, i) => {
           const active = !item.href.includes("#") && pathname === item.href;
           return (
@@ -132,7 +136,7 @@ export function MobileNav({
               <span className="site-sheet__idx" aria-hidden="true">
                 {String(i + 1).padStart(2, "0")}
               </span>
-              <span className="site-sheet__word">{item.label}</span>
+              <span className="site-sheet__word">{t(item.key)}</span>
             </NavLink>
           );
         })}
@@ -141,9 +145,10 @@ export function MobileNav({
         <AsciiBlock art={rule(120, "- ")} tone="line" size="9px" />
         <AsciiBanner word="KAGU" tone="shimmer" animate={false} className="site-sheet__banner" />
       </div>
+      <LocaleSwitcher variant="inline" className="site-sheet__lang" />
       <div className="site-sheet__foot">
-        <a href={`mailto:${email}`}>{email}</a>
-        <span>Istanbul</span>
+        <a href={`mailto:${email}`} dir="ltr">{email}</a>
+        <span>{t("city")}</span>
       </div>
     </div>
   );

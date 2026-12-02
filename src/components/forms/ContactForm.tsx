@@ -7,6 +7,7 @@
 */
 
 import { useState } from "react";
+import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
 import { frame, rule } from "@/components/ascii/asciiArt";
 import { SiteSelect } from "./SiteSelect";
@@ -15,7 +16,15 @@ import "./contact-form.css";
 type Stage = "default" | "submitting" | "success" | "error";
 type Errors = { name?: string; email?: string; message?: string };
 
-const TYPES = ["App", "Platform", "Hosting", "AI", "Not sure"] as const;
+/* Project types. The English value is what gets stored with the request;
+   the visible label comes from messages (contactForm.types.<key>). */
+const TYPES = [
+  { key: "app", value: "App" },
+  { key: "platform", value: "Platform" },
+  { key: "hosting", value: "Hosting" },
+  { key: "ai", value: "AI" },
+  { key: "notSure", value: "Not sure" },
+] as const;
 
 const SENT_ART = frame(["message sent", rule(24, ".:")], { pad: 3 });
 
@@ -30,6 +39,8 @@ export function ContactForm({
   whatsapp: string | null;
   topic?: string;
 }) {
+  const t = useTranslations("contactForm");
+  const typeLabels = TYPES.map((x) => t(`types.${x.key}`));
   const [stage, setStage] = useState<Stage>("default");
   const [errors, setErrors] = useState<Errors>({});
   const [type, setType] = useState<string | null>(null);
@@ -46,9 +57,9 @@ export function ContactForm({
     const honeypot = String(data.get("website") || "").trim();
 
     const next: Errors = {};
-    if (!name) next.name = "Add your name.";
-    if (!EMAIL_RE.test(senderEmail)) next.email = "Add an email so we can reply.";
-    if (!message) next.message = "Say a few words.";
+    if (!name) next.name = t("errors.name");
+    if (!EMAIL_RE.test(senderEmail)) next.email = t("errors.email");
+    if (!message) next.message = t("errors.message");
     setErrors(next);
     if (Object.keys(next).length) {
       const first = (["name", "email", "message"] as const).find((k) => next[k]);
@@ -62,6 +73,9 @@ export function ContactForm({
       return;
     }
 
+    // store the English type, whatever language the visitor picked it in
+    const typeValue = type ? TYPES[typeLabels.indexOf(type)]?.value ?? type : null;
+
     setStage("submitting");
     try {
       const supabase = createClient();
@@ -69,7 +83,7 @@ export function ContactForm({
         name,
         email: senderEmail,
         company: null,
-        message: type ? `Type: ${type}\n\n${message}` : message,
+        message: typeValue ? `Type: ${typeValue}\n\n${message}` : message,
         source,
       });
       if (error) {
@@ -90,7 +104,7 @@ export function ContactForm({
   return (
     <div className={`cf glass${done ? " cf--done" : ""}`}>
       <h2 className="cf__title">
-        {topic === "marketing" ? "Tell us about your brand." : "Tell us about it."}
+        {topic === "marketing" ? t("titleMarketing") : t("title")}
       </h2>
       <form
         className="cf__form"
@@ -102,21 +116,27 @@ export function ContactForm({
       >
         <div className="cf__field">
           <span className="cf__label" id="cf-type-l">
-            What is it?
+            {t("typeLabel")}
           </span>
-          <SiteSelect options={TYPES} value={type} onChange={setType} labelledBy="cf-type-l" />
+          <SiteSelect
+            options={typeLabels}
+            value={type}
+            onChange={setType}
+            labelledBy="cf-type-l"
+            placeholder={t("typePlaceholder")}
+          />
         </div>
-        <Field id="cf-name" name="name" label="Name" autoComplete="name" error={errors.name} />
+        <Field id="cf-name" name="name" label={t("name")} autoComplete="name" error={errors.name} />
         <Field
           id="cf-email"
           name="email"
-          label="Email"
+          label={t("email")}
           type="email"
           autoComplete="email"
           inputMode="email"
           error={errors.email}
         />
-        <Field id="cf-message" name="message" label="A few words" multiline error={errors.message} />
+        <Field id="cf-message" name="message" label={t("message")} multiline error={errors.message} />
 
         <div className="cf__hp" aria-hidden="true">
           <label htmlFor="website">Website</label>
@@ -125,17 +145,17 @@ export function ContactForm({
 
         <div className="cf__actions">
           <button type="submit" className="site-btn cf__send" disabled={busy}>
-            <span>{busy ? "Sending…" : "Send"}</span>
-            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <span>{busy ? t("sending") : t("send")}</span>
+            <svg className="dir-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M5 12h14M13 6l6 6-6 6" />
             </svg>
           </button>
-          <p className="cf__note">No spam. Just a reply.</p>
+          <p className="cf__note">{t("note")}</p>
         </div>
         <p className="cf__fail" role="status" aria-live="polite">
           {stage === "error" ? (
             <>
-              Couldn&apos;t send. <a href={`mailto:${email}`}>Email us instead.</a>
+              {t("failed")} <a href={`mailto:${email}`}>{t("emailInstead")}</a>
               {whatsapp ? (
                 <>
                   {" "}
@@ -153,8 +173,8 @@ export function ContactForm({
         <pre className="cf__ascii" aria-hidden="true">{SENT_ART}</pre>
         {done ? (
           <>
-            <p className="cf__thanks">Thanks.</p>
-            <p className="cf__soon">We&apos;ll reply soon.</p>
+            <p className="cf__thanks">{t("thanks")}</p>
+            <p className="cf__soon">{t("soon")}</p>
           </>
         ) : null}
       </div>
@@ -198,7 +218,7 @@ function Field({
       {multiline ? (
         <textarea {...common} rows={4} />
       ) : (
-        <input {...common} type={type} inputMode={inputMode} />
+        <input {...common} type={type} inputMode={inputMode} dir={type === "email" ? "ltr" : undefined} />
       )}
       <span id={errId} className="cf__err">
         {error ?? ""}

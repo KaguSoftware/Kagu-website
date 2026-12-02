@@ -3,14 +3,15 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 import { getCases } from "@/lib/content";
 import { oneLiner } from "@/lib/productGroups";
-import { pageMetadata, clampText } from "@/lib/seo";
+import { localizedMetadata, clampText, type PageLang } from "@/lib/seo";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { asLocale } from "@/i18n/routing";
+import { getOneLiners } from "@/i18n/oneLiners";
 import { AsciiBlock } from "@/components/ascii/AsciiBlock";
 import { rule } from "@/components/ascii/asciiArt";
 import "@/components/site/work/work.css";
 
-interface PageProps {
-  params: Promise<{ slug: string }>;
-}
+type CaseProps = PageProps<"/[locale]/work/[slug]">;
 
 // Static + hourly ISR; admin edits bust this instantly via revalidatePublic().
 export const revalidate = 3600;
@@ -20,24 +21,29 @@ export async function generateStaticParams() {
   return cases.map((c) => ({ slug: c.slug }));
 }
 
-export async function generateMetadata({ params }: PageProps) {
-  const { slug } = await params;
+export async function generateMetadata({ params }: CaseProps) {
+  const { locale, slug } = await params;
+  const t = await getTranslations({ locale: asLocale(locale), namespace: "case" });
   const cases = await getCases();
   const c = cases.find((x) => x.slug === slug);
-  if (!c) return { title: "Not found — Kagu" };
+  if (!c) return { title: t("notFoundTitle") };
   // The OG image comes from ./opengraph-image.tsx (per-segment).
-  return pageMetadata({
-    title: `${c.client} — Kagu`,
+  // The description is the project's (English) lede from the CMS.
+  return localizedMetadata({
+    title: t("metaTitle", { client: c.client }),
     description: clampText(c.lede),
     path: `/work/${c.slug}`,
-    lang: "en",
+    locale: locale as PageLang,
   });
 }
 
 const DIVIDER = rule(260, "-=-.");
 
-export default async function CasePage({ params }: PageProps) {
-  const { slug } = await params;
+export default async function CasePage({ params }: CaseProps) {
+  const { locale, slug } = await params;
+  setRequestLocale(asLocale(locale));
+  const t = await getTranslations("case");
+  const known = await getOneLiners();
   const cases = await getCases();
   const idx = cases.findIndex((c) => c.slug === slug);
   if (idx < 0) notFound();
@@ -48,30 +54,32 @@ export default async function CasePage({ params }: PageProps) {
 
   const features = (c.features ?? []).filter((f) => f.image);
   const coverSrc = c.thumbnail ?? features[0]?.image;
-  const coverAlt = c.thumbnailAlt ?? `${c.client} preview`;
+  const coverAlt = c.thumbnailAlt ?? t("previewAlt", { client: c.client });
   const index = `${String(idx + 1).padStart(2, "0")} / ${String(cases.length).padStart(2, "0")}`;
   const spec = [
-    ["Client", c.client],
-    ["Sector", c.sector],
-    ["Year", c.year],
-    ["Role", c.role],
-    ["Stack", c.stack?.join(", ")],
+    [t("spec.client"), c.client],
+    [t("spec.sector"), c.sector],
+    [t("spec.year"), c.year],
+    [t("spec.role"), c.role],
+    [t("spec.stack"), c.stack?.join(", ")],
   ].filter(([, v]) => v);
   const paras = [c.lede, ...(c.body ?? [])].filter(Boolean);
 
   return (
     <article className="site-wrap">
       <NavLink href="/work" className="case-back">
-        &larr; Work
+        <span className="dir-arrow" aria-hidden="true">&larr;</span> {t("back")}
       </NavLink>
 
       <header className="case-head">
-        <p className="case-idx">Case {index}</p>
-        <h1>{c.client}</h1>
-        <p className="case-line">{oneLiner(c)}</p>
+        <p className="case-idx">
+          {t("case")} <bdi dir="ltr">{index}</bdi>
+        </p>
+        <h1 lang="en">{c.client}</h1>
+        <p className="case-line">{oneLiner(c, known(c.slug))}</p>
         {c.url && (
           <a href={c.url} target="_blank" rel="noopener noreferrer" className="case-visit">
-            Visit site &#8599;
+            {t("visit")} <span aria-hidden="true">&#8599;</span>
           </a>
         )}
       </header>
@@ -87,7 +95,8 @@ export default async function CasePage({ params }: PageProps) {
       </div>
 
       <div className="case-body">
-        <div className="case-text">
+        {/* project copy comes from the CMS and is English for now */}
+        <div className="case-text" lang="en" dir="ltr">
           {paras.map((p, i) => (
             <p key={i}>{p}</p>
           ))}
@@ -97,7 +106,7 @@ export default async function CasePage({ params }: PageProps) {
             {spec.map(([k, v]) => (
               <div key={k}>
                 <dt>{k}</dt>
-                <dd>{v}</dd>
+                <dd lang="en">{v}</dd>
               </div>
             ))}
           </dl>
@@ -111,7 +120,7 @@ export default async function CasePage({ params }: PageProps) {
               <div className={`case-shot${(f.device ?? c.device) === "mobile" ? " case-shot--phone" : ""}`}>
                 <Image src={f.image} alt={f.alt ?? f.title} fill sizes="(max-width: 640px) 100vw, 560px" className="case-shot__ascii" style={{ objectFit: (f.device ?? c.device) === "mobile" ? "contain" : "cover" }} />
               </div>
-              <span className="case-cap">
+              <span className="case-cap" lang="en">
                 <small>{String(i + 1).padStart(2, "0")}</small>
                 {f.title}
               </span>
@@ -120,15 +129,19 @@ export default async function CasePage({ params }: PageProps) {
         </ul>
       )}
 
-      <nav className={`case-nav${hasBoth ? "" : " case-nav--one"}`} aria-label="More projects">
+      <nav className={`case-nav${hasBoth ? "" : " case-nav--one"}`} aria-label={t("moreAria")}>
         {hasBoth && (
           <NavLink href={`/work/${prev.slug}`} className="glass">
-            <small>&larr; Previous</small>
+            <small>
+              <span className="dir-arrow" aria-hidden="true">&larr;</span> {t("previous")}
+            </small>
             <span>{prev.client}</span>
           </NavLink>
         )}
         <NavLink href={`/work/${next.slug}`} className="glass">
-          <small>Next project &rarr;</small>
+          <small>
+            {t("next")} <span className="dir-arrow" aria-hidden="true">&rarr;</span>
+          </small>
           <span>{next.client}</span>
         </NavLink>
       </nav>

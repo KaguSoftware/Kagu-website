@@ -39,10 +39,11 @@ export const LEGAL_UPDATED = "2026-06-26";
 
 /** Legal/policy links, surfaced in the footer of every page. */
 export const legalLinks = [
-  { href: "/about", tr: "Hakkımızda", en: "About" },
-  { href: "/mesafeli-satis", tr: "Mesafeli Satış Sözleşmesi", en: "Distance Sales Agreement" },
-  { href: "/teslimat-iade", tr: "Teslimat ve İade Şartları", en: "Delivery & Return Terms" },
-  { href: "/gizlilik", tr: "Gizlilik Sözleşmesi", en: "Privacy Policy" },
+  // `key` = label under legalStrip.links in messages/<locale>.json
+  { href: "/about", key: "about", tr: "Hakkımızda", en: "About" },
+  { href: "/mesafeli-satis", key: "distanceSales", tr: "Mesafeli Satış Sözleşmesi", en: "Distance Sales Agreement" },
+  { href: "/teslimat-iade", key: "deliveryReturns", tr: "Teslimat ve İade Şartları", en: "Delivery & Return Terms" },
+  { href: "/gizlilik", key: "privacy", tr: "Gizlilik Sözleşmesi", en: "Privacy Policy" },
 ] as const;
 
 /**

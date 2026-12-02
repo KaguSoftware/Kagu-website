@@ -1,4 +1,5 @@
-import Link from "next/link";
+import { getTranslations } from "next-intl/server";
+import { Link } from "@/i18n/navigation";
 import "@/styles/site.css";
 import "./not-found.css";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -7,11 +8,13 @@ import { AsciiBanner } from "@/components/ascii/AsciiBlock";
 import { AsciiLogo } from "@/components/ascii/AsciiLogo";
 import { siteFontVars } from "@/lib/siteFonts";
 
-export const metadata = {
-  title: "Not found, Kagu",
-};
+export async function generateMetadata() {
+  const t = await getTranslations("notFound");
+  return { title: t("metaTitle") };
+}
 
-export default function NotFound() {
+export default async function NotFound() {
+  const t = await getTranslations("notFound");
   return (
     <div className={`site ${siteFontVars}`}>
       <SiteHeader />
@@ -21,10 +24,10 @@ export default function NotFound() {
             <AsciiLogo shatter={0.6} still />
           </div>
           <AsciiBanner word="404" tone="shimmer" size="clamp(96px, 16vw, 190px)" className="nf__banner" />
-          <h1 className="nf__h1">Page not found.</h1>
-          <p className="nf__p">The page you are looking for has moved, or never existed.</p>
+          <h1 className="nf__h1">{t("title")}</h1>
+          <p className="nf__p">{t("body")}</p>
           <Link href="/" className="site-btn">
-            Back home
+            {t("cta")}
           </Link>
         </div>
       </main>

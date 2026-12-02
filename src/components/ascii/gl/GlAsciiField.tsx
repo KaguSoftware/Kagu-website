@@ -7,6 +7,7 @@
 
     kind "hero"   the mark ray-traced + the chaotic field (home hero)
     kind "logo"   the mark only, fitted to the box (AsciiLogo)
+    kind "word"   the word KAGU as the same ray-traced slab, fitted to the box (AsciiLogo word)
     kind "video"  a <video> (found by id) as live ASCII (AsciiVideo)
 
   Lifecycle mirrors AsciiField: pauses off-screen / on hidden tabs, fps cap,
@@ -18,11 +19,11 @@ import { useEffect, useRef, useState, type MutableRefObject } from "react";
 import { AsciiField, type FieldProgram } from "../AsciiField";
 import { RAMP, RN, h3 } from "../noise";
 import { FULLSCREEN_VS, compile, supportsWebGL2, target, texture } from "./glUtils";
-import { MH, MW, logoMask } from "./logoMask";
+import { MH, MW, logoMask, wordMask } from "./logoMask";
 import { COMPOSITE_FS, DRAW_FS, LOGO_FS, VIDEO_FS } from "./shaders";
 import "../ascii.css";
 
-type Kind = "hero" | "logo" | "video";
+type Kind = "hero" | "logo" | "word" | "video";
 
 type Props = {
   kind: Kind;
@@ -113,7 +114,7 @@ function GlCanvas({
       return;
     }
     const opts = () => optsRef.current;
-    const isLogo = kind === "hero" || kind === "logo";
+    const isLogo = kind === "hero" || kind === "logo" || kind === "word";
 
     // ---- programs + uniform lookup ----
     let progLogo: WebGLProgram | null = null;
@@ -147,7 +148,7 @@ function GlCanvas({
     let pieceTex: WebGLTexture | null = null;
     let normTex: WebGLTexture | null = null;
     if (isLogo) {
-      const m = logoMask();
+      const m = kind === "word" ? wordMask() : logoMask();
       pieceTex = texture(gl, MW, MH, gl.R8UI, gl.RED_INTEGER, gl.UNSIGNED_BYTE, m.piece);
       normTex = texture(gl, MW, MH, gl.RG8, gl.RG, gl.UNSIGNED_BYTE, m.normal);
     }
@@ -254,7 +255,7 @@ function GlCanvas({
       const ly = cy - r.top;
       return { x: (lx * dpr) / cwPx, y: (ly * dpr) / chhPx, inside: lx >= 0 && ly >= 0 && lx <= r.width && ly <= r.height };
     };
-    const t0 = performance.now();
+    let t0 = performance.now();
     const onMove = (e: PointerEvent) => {
       if (!opts().interactive) return;
       const p = toCell(e.clientX, e.clientY);
@@ -290,16 +291,23 @@ function GlCanvas({
       const cellH = chhPx / dpr;
 
       if (isLogo && logoT && progLogo && progComp && pieceTex && normTex && dropsTex) {
-        const fit = kind === "logo";
-        const S = fit ? Math.min(W * 0.44, (H * 0.8) / OBJ_H) : (narrow ? W * 0.9 : Math.min(W * 0.66, 1250)) / 2;
+        const fit = kind !== "hero";
+        // the word is ~1.9 object units wide and ~0.46 tall, so it can fill a wide, short box
+        const S =
+          kind === "word"
+            ? Math.min(W * 0.5, (H * 0.8) / 0.5)
+            : fit
+              ? Math.min(W * 0.44, (H * 0.8) / OBJ_H)
+              : (narrow ? W * 0.9 : Math.min(W * 0.66, 1250)) / 2;
         const cx = W / 2;
         const cy = fit ? H / 2 : narrow ? H * 0.3 : H * 0.4;
         const known = fit ? input.x !== -1 : input.inside;
         const lim = (v: number) => (v < -1.6 ? -1.6 : v > 1.6 ? 1.6 : v);
         const pxN = known ? lim((input.x * cellW - cx) / (fit ? Math.max(W, 600) : W / 2)) : 0;
         const pyN = known ? lim((input.y * cellH - cy) / (fit ? Math.max(H, 600) : H / 2)) : 0;
-        yawS += (Math.sin(t * 0.33) * 0.42 + pxN * 0.35 - yawS) * 0.06;
-        pitchS += (Math.sin(t * 0.27 + 1) * 0.16 + pyN * 0.22 - pitchS) * 0.06;
+        const sway = ext.sway ?? 1; // 1 = the hero's full turn, smaller = a calmer mark
+        yawS += (Math.sin(t * 0.33) * 0.42 * sway + pxN * 0.35 - yawS) * 0.06;
+        pitchS += (Math.sin(t * 0.27 + 1) * 0.16 * sway + pyN * 0.22 - pitchS) * 0.06;
         const cyw = Math.cos(yawS);
         const syw = Math.sin(yawS);
         const cp = Math.cos(pitchS);
@@ -417,7 +425,10 @@ function GlCanvas({
     // ---- loop ----
     let raf = 0;
     let running = false;
-    let visible = true;
+    // a footer-style logo plays its intro when it scrolls into view, not at page load
+    const introGate = kind === "logo" || kind === "word";
+    let armed = !introGate;
+    let visible = !introGate;
     let last = 0;
     let cap = opts().fps;
     // adaptive safety net: if frames come in well over budget, drop to 30 fps
@@ -426,6 +437,7 @@ function GlCanvas({
       raf = 0;
       if (!running) return;
       raf = requestAnimationFrame(step);
+      if (document.documentElement.hasAttribute("data-fx-paused")) return; // a card is open: freeze the background
       const c = narrow ? Math.min(30, cap) : cap;
       const dt = now - last;
       if (dt < 1000 / c - 2) return;
@@ -455,10 +467,15 @@ function GlCanvas({
     const io = new IntersectionObserver(
       ([e]) => {
         visible = e.isIntersecting;
+        if (visible && !armed) {
+          armed = true;
+          t0 = performance.now(); // time zero = the moment it comes into view
+          render(0);
+        }
         if (visible) start();
         else stop();
       },
-      { rootMargin: "100px" },
+      introGate ? { threshold: 0.25 } : { rootMargin: "100px" },
     );
     let resizeRaf = 0;
     const ro = new ResizeObserver(() => {

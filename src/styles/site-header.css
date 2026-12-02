@@ -116,7 +116,7 @@
     display: block;
   }
   .site-header__shell {
-    padding-right: 4px;
+    padding-inline-end: 4px;
   }
 }
 
@@ -127,4 +127,92 @@ html.hero-under-header .site-header__shell.glass--blur {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
   background: linear-gradient(180deg, rgba(14, 14, 14, 0.86), rgba(8, 8, 8, 0.8));
+}
+
+/* ---- language switcher (src/components/site/LocaleSwitcher.tsx) ---- */
+.site-lang {
+  position: relative;
+}
+.site-lang__btn {
+  all: unset;
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+.site-lang__btn:hover,
+.site-lang.is-open .site-lang__btn {
+  color: var(--ink);
+}
+.site-lang__btn:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+.site-lang__pop {
+  position: absolute;
+  top: calc(100% + 6px);
+  inset-inline-end: -8px;
+  z-index: 10;
+  display: grid;
+  min-width: 150px;
+  padding: 6px;
+  border-radius: 14px;
+}
+.site-lang__pop[hidden] {
+  display: none;
+}
+.site-header__links .site-lang__opt,
+.site-lang__opt {
+  display: flex;
+  min-height: 40px;
+  align-items: center;
+  padding: 0 12px;
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 14.5px;
+  transition: color 0.2s, background 0.2s;
+}
+.site-header__links .site-lang__opt::after {
+  display: none;
+}
+.site-lang__opt:hover,
+.site-lang__opt[aria-current="true"] {
+  color: var(--ink);
+}
+.site-lang__pop .site-lang__opt:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+.site-lang__opt:lang(fa),
+.site-lang__opt:lang(ar) {
+  font-family: var(--font-arabic), var(--sans);
+  letter-spacing: normal;
+}
+
+/* inline row: mobile menu + footer */
+.site-lang--inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+}
+.site-lang--inline .site-lang__opt {
+  min-height: 44px;
+  padding: 0;
+  font-size: 14px;
+}
+.site-lang--inline .site-lang__opt[aria-current="true"] {
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.site-sheet__lang {
+  position: relative;
+  margin-top: 18px;
 }

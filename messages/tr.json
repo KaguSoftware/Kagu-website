@@ -1,0 +1,436 @@
+{
+  "meta": {
+    "title": "Kagu — Yazılım, doğru yapılmış.",
+    "description": "Web siteleri, uygulamalar ve yapay zekâ. Kagu’dan, İstanbul’dan, özenle."
+  },
+  "nav": {
+    "home": "Ana Sayfa",
+    "work": "İşler",
+    "marketing": "Pazarlama",
+    "about": "Hakkımızda",
+    "contact": "İletişim",
+    "homeAria": "Kagu ana sayfa",
+    "mainAria": "Ana menü",
+    "openMenu": "Menüyü aç",
+    "closeMenu": "Menüyü kapat",
+    "siteMenu": "Site menüsü",
+    "menuAria": "Menü",
+    "city": "İstanbul"
+  },
+  "langSwitcher": {
+    "label": "Dil",
+    "current": "Geçerli dil: {language}"
+  },
+  "footer": {
+    "tagline": "Özenle yapılmış yazılım. Web siteleri, platformlar ve arkalarındaki araçlar.",
+    "navAria": "Alt bilgi",
+    "navigate": "Sayfalar",
+    "guidesEn": "Rehberler (İngilizce)",
+    "guidesTr": "Rehberler",
+    "guides": {
+      "websitePricing": "Web sitesi fiyatları",
+      "platformCost": "Platform maliyeti",
+      "multilingual": "Çok dilli siteler",
+      "adminSystems": "Yönetim panelleri",
+      "boutiqueTools": "Butik işletme araçları"
+    },
+    "sayHello": "Merhaba deyin"
+  },
+  "legalStrip": {
+    "aria": "Yasal",
+    "links": {
+      "about": "Hakkımızda",
+      "distanceSales": "Mesafeli Satış Sözleşmesi",
+      "deliveryReturns": "Teslimat ve İade Şartları",
+      "privacy": "Gizlilik Sözleşmesi"
+    },
+    "ssl": "Güvenli ödeme · SSL",
+    "copy": "© {year} Kagu · İstanbul"
+  },
+  "notFound": {
+    "metaTitle": "Bulunamadı, Kagu",
+    "title": "Sayfa bulunamadı.",
+    "body": "Aradığınız sayfa taşınmış ya da hiç var olmamış.",
+    "cta": "Ana sayfaya dön"
+  },
+  "oneLiners": {
+    "sabrina-turizm": "Turlar, online rezervasyonla.",
+    "upperdeck": "Sipariş verilen bir menü.",
+    "genbuzz": "Evrak işini yapay zekâ yazar.",
+    "vize-makinesi": "Vize kuralları, kolayca.",
+    "four": "Kendi iPhone uygulamamız."
+  },
+  "home": {
+    "meta": {
+      "title": "Kagu — Yazılım, doğru yapılmış.",
+      "description": "Kagu, işletmeler için web siteleri, uygulamalar ve yapay zekâ araçları yapar ve bakımını üstlenir."
+    },
+    "hero": {
+      "eyebrow": "Kagu Yazılım, İstanbul",
+      "title": "Yazılım, doğru yapılmış.",
+      "sub": "Web siteleri, uygulamalar ve yapay zekâ. Özenle yapılır, bakımı bizden.",
+      "ctaTalk": "Konuşalım",
+      "ctaWork": "İşlerimiz",
+      "groups": {
+        "apps": {
+          "title": "Uygulamalar",
+          "text": "Telefon, tablet, bilgisayar."
+        },
+        "platforms": {
+          "title": "Platformlar",
+          "text": "İşinizi yönetin."
+        },
+        "hosting": {
+          "title": "Barındırma",
+          "text": "Biz hallederiz."
+        },
+        "ai": {
+          "title": "Yapay Zekâ",
+          "text": "Akıllı yardımcılar."
+        }
+      }
+    },
+    "work": {
+      "label": "Seçme işler",
+      "title": "Yaptıklarımız",
+      "empty": "Yeni projeler yakında burada."
+    },
+    "closing": {
+      "label": "Proje başlat",
+      "title": "Bir fikriniz mi var?",
+      "cta": "Konuşalım"
+    }
+  },
+  "work": {
+    "meta": {
+      "title": "İşler — Kagu",
+      "description": "Yaptığımız uygulamalar, platformlar ve akıllı yardımcılar. Neler yaptığımıza göz atın."
+    },
+    "h1": "İşler",
+    "categoriesAria": "Kategoriler",
+    "title": "Yaptığımız ve hâlâ bakımını üstlendiğimiz işler.",
+    "lede": "Uygulamalar, platformlar ve akıllı yardımcılar.",
+    "previewAlt": "{client} önizleme",
+    "empty": "Yeni işler yakında burada.",
+    "alsoDesign": "Tasarım da yapıyoruz.",
+    "ctaTitle": "Bir fikriniz mi var?",
+    "cta": "Konuşalım",
+    "groupHead": {
+      "group": "GRUP",
+      "inside": "İçinde neler var",
+      "close": "Kapat",
+      "cta": "Konuşalım"
+    },
+    "groups": {
+      "apps": {
+        "title": "Uygulamalar",
+        "line": "Telefon, tablet, bilgisayar.",
+        "tags": [
+          "Telefon",
+          "iPad",
+          "Mac",
+          "Windows",
+          "Kasa sistemleri"
+        ],
+        "more": {
+          "intro": "Tek ekip, her ekran.",
+          "items": [
+            {
+              "title": "iPhone ve iPad",
+              "text": "İnsanların ana ekranında tuttuğu uygulamalar."
+            },
+            {
+              "title": "Mac ve Windows",
+              "text": "Ofis ya da dükkân için masaüstü araçlar."
+            },
+            {
+              "title": "Kasa sistemleri",
+              "text": "Satış, fiş ve ödeme tek ekranda."
+            },
+            {
+              "title": "Canlı hissettiren ekranlar",
+              "text": "Hızlı, akıcı arayüzler ve yerinde animasyonlar."
+            }
+          ],
+          "note": "Tasarımını da biz yaparız."
+        }
+      },
+      "platforms": {
+        "title": "Platformlar",
+        "line": "İşinizi yönetin.",
+        "tags": [
+          "CRM",
+          "Online mağazalar",
+          "Rezervasyon",
+          "Stok",
+          "Yönetim araçları",
+          "Paneller"
+        ],
+        "more": {
+          "intro": "İşinizin arkasındaki sistem.",
+          "items": [
+            {
+              "title": "Online mağazalar",
+              "text": "Kendi sitenizde, kendi tarzınızla satış yapın."
+            },
+            {
+              "title": "Rezervasyon",
+              "text": "Telefona gerek kalmadan rezervasyon ve ödeme."
+            },
+            {
+              "title": "Müşteriler",
+              "text": "Her yazışmayı ve siparişi tek yerde tutan bir CRM."
+            },
+            {
+              "title": "Stok ve siparişler",
+              "text": "Elinizde ne var, neyi yeniden sipariş etmeli, bilin."
+            },
+            {
+              "title": "Yönetim araçları ve paneller",
+              "text": "Ekibinize özel bir kontrol paneli."
+            }
+          ],
+          "note": "Hazır şablondan değil, çalışma şeklinize göre yapılır."
+        }
+      },
+      "hosting": {
+        "title": "Barındırma",
+        "line": "Biz hallederiz.",
+        "tags": [
+          "Supabase",
+          "Vercel",
+          "Kendi sunucularınız",
+          "Eski sistemleri taşıma",
+          "Bakım"
+        ],
+        "emptyNote": "Barındırır ve çalışır halde tutarız.",
+        "more": {
+          "intro": "Sorunsuz çalışmasını sağlarız.",
+          "items": [
+            {
+              "title": "Supabase ve Vercel",
+              "text": "Hızlı, güvenli ve büyümeye hazır."
+            },
+            {
+              "title": "Kendi sunucularınız",
+              "text": "Her şeyin sizde olmasını istiyorsanız kendiniz barındırın."
+            },
+            {
+              "title": "Eski sistemleri taşıma",
+              "text": "Eski yazılımınızı verilerinizle birlikte yeni bir yere taşıyın."
+            },
+            {
+              "title": "Bakım",
+              "text": "Güncellemeler, yedekler ve arayabileceğiniz biri."
+            }
+          ],
+          "note": "Yaptığımız her şey kendi sunucunuzda ya da Supabase’de çalışabilir."
+        }
+      },
+      "ai": {
+        "title": "Yapay Zekâ",
+        "line": "Akıllı yardımcılar.",
+        "tags": [
+          "Sohbet botları",
+          "Dosyalarınızda arama",
+          "Otomasyon"
+        ],
+        "more": {
+          "intro": "Sıkıcı işleri yapan yardımcılar.",
+          "items": [
+            {
+              "title": "Sohbet yardımcıları",
+              "text": "Sitenizde müşterilere her an yanıt verir."
+            },
+            {
+              "title": "Dosyalarınızda arama",
+              "text": "Bir soru sorun, cevabı kendi belgelerinizden gelsin."
+            },
+            {
+              "title": "Otomasyon",
+              "text": "Formlar, e-postalar ve raporlar sizin yerinize hazır."
+            },
+            {
+              "title": "Uygulamanızda yapay zekâ",
+              "text": "Akıllı özellikler, sadece işe yaradığı yerde."
+            }
+          ],
+          "note": "Kontrol sizde. Ayak işlerini yardımcı yapar."
+        }
+      }
+    }
+  },
+  "case": {
+    "notFoundTitle": "Bulunamadı — Kagu",
+    "metaTitle": "{client} — Kagu",
+    "previewAlt": "{client} önizleme",
+    "spec": {
+      "client": "Müşteri",
+      "sector": "Sektör",
+      "year": "Yıl",
+      "role": "Rol",
+      "stack": "Teknolojiler"
+    },
+    "back": "İşler",
+    "case": "Proje",
+    "visit": "Siteyi ziyaret et",
+    "moreAria": "Diğer projeler",
+    "previous": "Önceki",
+    "next": "Sonraki proje"
+  },
+  "about": {
+    "meta": {
+      "title": "Hakkımızda — Kagu",
+      "description": "Kagu ekibiyle tanışın. Yazılımı yapıyor, sonra bakımını üstleniyoruz."
+    },
+    "h1": "Kagu hakkında",
+    "title": "Yayından sonra da buradayız.",
+    "lead": "Yazılımı yapıyor, sonra bakımını üstleniyoruz.",
+    "missionLabel": "Misyon ve ilkeler",
+    "membersLabel": "Ekip",
+    "empty": "Ekip sayfası hazırlanıyor. Bu arada bize merhaba deyin.",
+    "close": "Kapat"
+  },
+  "contact": {
+    "meta": {
+      "title": "İletişim — Kagu",
+      "description": "Kagu’ya merhaba deyin. E-posta atın, mesaj yazın ya da buradan ulaşın."
+    },
+    "title": "Hadi yapalım.",
+    "sub": "Bir gün içinde dönüş yapıyoruz.",
+    "city": "İstanbul",
+    "whatsappMessage": "Merhaba, sitenizdeki pazarlama sayfasını gördüm, görüşmek isterim.",
+    "rows": {
+      "email": "E-posta",
+      "whatsapp": "WhatsApp",
+      "messageUs": "Mesaj gönderin",
+      "phone": "Telefon"
+    }
+  },
+  "contactForm": {
+    "title": "Anlatın bakalım.",
+    "titleMarketing": "Markanızı anlatın.",
+    "typeLabel": "Ne yaptırmak istiyorsunuz?",
+    "typePlaceholder": "Birini seçin",
+    "types": {
+      "app": "Uygulama",
+      "platform": "Platform",
+      "hosting": "Barındırma",
+      "ai": "Yapay Zekâ",
+      "notSure": "Emin değilim"
+    },
+    "name": "Ad",
+    "email": "E-posta",
+    "message": "Birkaç kelime",
+    "errors": {
+      "name": "Adınızı yazın.",
+      "email": "Dönüş yapabilmemiz için e-posta ekleyin.",
+      "message": "Birkaç kelime yazın."
+    },
+    "send": "Gönder",
+    "sending": "Gönderiliyor…",
+    "note": "Spam yok. Sadece yanıt.",
+    "failed": "Gönderilemedi.",
+    "emailInstead": "Bunun yerine e-posta atın.",
+    "thanks": "Teşekkürler.",
+    "soon": "Yakında dönüş yapacağız."
+  },
+  "marketing": {
+    "meta": {
+      "title": "Pazarlama — Kagu",
+      "description": "Kagu’dan pazarlama. Google, sosyal medya ve reklamlar, sade şekilde."
+    },
+    "h1": "Pazarlama",
+    "title": "İnsanlar sizin yaptığınız işi zaten arıyor.",
+    "lede": "Bulunun.",
+    "cta": "Konuşalım",
+    "reelLabel": "Kagu tanıtım videosu",
+    "reelCaption": "İzlemek için üzerine gelin (mobilde dokunun)",
+    "services": {
+      "google": {
+        "title": "Google",
+        "line": "İlk sırada çıkın.",
+        "items": [
+          {
+            "name": "Arama",
+            "text": "Yaptığınız işi arayanlar sitenizi bulur."
+          },
+          {
+            "name": "Haritalar",
+            "text": "İşletme kaydınız kurulur ve güncel tutulur."
+          },
+          {
+            "name": "Yorumlar",
+            "text": "Memnun müşterilerden yorum istemenin kolay yolları."
+          },
+          {
+            "name": "Hız",
+            "text": "Hızlı bir site; insanlar kalır, Google fark eder."
+          }
+        ]
+      },
+      "social": {
+        "title": "Sosyal medya",
+        "line": "Orada da iyi görünün.",
+        "items": [
+          {
+            "name": "Paylaşımlar",
+            "text": "Size benzeyen fotoğraflar, kısa videolar ve hikâyeler."
+          },
+          {
+            "name": "Düzenli ritim",
+            "text": "Sakin bir plan, her hafta görünür olun."
+          },
+          {
+            "name": "Tarzınız",
+            "text": "Her profilde tek bir stil."
+          },
+          {
+            "name": "Yanıtlar",
+            "text": "Yorum ve mesajlara nazik ve hızlı yanıt."
+          }
+        ]
+      },
+      "ads": {
+        "title": "Reklamlar",
+        "line": "Karşılığını veren.",
+        "items": [
+          {
+            "name": "Google ve Meta",
+            "text": "Müşterilerinizin zaten olduğu yerlerde reklam."
+          },
+          {
+            "name": "Açılış sayfaları",
+            "text": "Tek bir iş için yapılmış sayfa; ziyaretler mesaja dönüşür."
+          },
+          {
+            "name": "Bütçe takibi",
+            "text": "İşe yaramayanı keser, yarayanı tutarız."
+          },
+          {
+            "name": "Sade raporlar",
+            "text": "Ne harcadınız, ne kazandınız, açıkça."
+          }
+        ]
+      }
+    },
+    "stepsTitle": "Nasıl ilerliyor",
+    "steps": {
+      "talk": {
+        "title": "Konuşalım",
+        "text": "Ne sattığınızı ve kimin aldığını anlatın."
+      },
+      "plan": {
+        "title": "Planlayalım",
+        "text": "Neyin yapmaya değer olduğunu, neyin olmadığını seçeriz."
+      },
+      "run": {
+        "title": "Uygulayalım",
+        "text": "İşi yapar, sonuçları size gösteririz."
+      }
+    },
+    "withSite": "Siteyi de biz yaparız, her şey birbirine uyar.",
+    "seeWork": "İşlerimizi görün",
+    "ctaTitle": "Bir fikriniz mi var?"
+  }
+}

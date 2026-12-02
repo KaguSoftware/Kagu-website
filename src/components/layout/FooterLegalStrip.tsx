@@ -8,16 +8,19 @@
 
 import { NavLink } from "@/components/site/NavLink";
 import Image from "next/image";
+import { getTranslations } from "next-intl/server";
 import { legalLinks } from "@/lib/legal";
 
-export function FooterLegalStrip() {
+export async function FooterLegalStrip() {
+  const t = await getTranslations("legalStrip");
   return (
     <div className="site-legal">
       <div className="site-wrap site-legal__inner">
-        <nav aria-label="Yasal / Legal" lang="tr" className="site-legal__links">
+        <nav aria-label={t("aria")} className="site-legal__links">
           {legalLinks.map((l) => (
-            <NavLink key={l.href} href={l.href}>
-              {l.tr}
+            // the legal pages are Turkish-only at root URLs; /about is localized
+            <NavLink key={l.href} href={l.href} plain={l.href !== "/about"}>
+              {t(`links.${l.key}`)}
             </NavLink>
           ))}
         </nav>
@@ -25,7 +28,7 @@ export function FooterLegalStrip() {
           <div className="site-legal__marks">
             <Image
               src="/logo_band_white@2x.png"
-              alt="iyzico ile Öde · MasterCard · Visa · American Express · Troy"
+              alt="Pay with iyzico · MasterCard · Visa · American Express · Troy"
               width={912}
               height={64}
               className="site-legal__band"
@@ -38,9 +41,9 @@ export function FooterLegalStrip() {
               className="site-legal__iyzico"
             />
           </div>
-          <span className="site-legal__ssl">Güvenli ödeme · SSL · Secure payment</span>
+          <span className="site-legal__ssl">{t("ssl")}</span>
         </div>
-        <span className="site-legal__copy">© {new Date().getFullYear()} Kagu · Istanbul</span>
+        <span className="site-legal__copy">{t("copy", { year: String(new Date().getFullYear()) })}</span>
       </div>
     </div>
   );

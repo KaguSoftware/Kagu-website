@@ -14,7 +14,8 @@
     "@supabase/supabase-js": "^2.106.2",
     "@vercel/analytics": "^2.0.1",
     "motion": "^12.40.0",
-    "next": "^16.4.0",
+    "next": "^16.4.6",
+    "next-intl": "^4.16.2",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "react-markdown": "^10.1.0",
@@ -29,7 +30,7 @@
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "^16.4.0",
+    "eslint-config-next": "^16.4.6",
     "supabase": "^2.105.0",
     "tailwindcss": "^4",
     "typescript": "^5"

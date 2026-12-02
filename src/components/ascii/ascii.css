@@ -55,13 +55,23 @@
   position: absolute;
   inset: 0;
 }
-.cursor {
+.tw__rest {
+  visibility: hidden;
+}
+/* zero-width anchor: the block cursor sits over the next letter without moving any text */
+.tw__caret {
+  position: relative;
   display: inline-block;
-  width: 2px;
-  height: 0.9em;
-  margin-left: 0.1em;
-  vertical-align: -0.08em;
-  background: var(--accent);
+  width: 0;
+}
+/* solid block cursor, like the VS Code terminal */
+.cursor {
+  position: absolute;
+  left: 0.04em;
+  bottom: -0.22em; /* the anchor sits on the text baseline, so this reaches just below it */
+  width: 0.5em;
+  height: 1em;
+  background: #fff;
   animation: cursor-blink 1.05s steps(1) infinite;
 }
 @keyframes cursor-blink {
@@ -201,7 +211,67 @@
 .ascii-video.is-real .ascii-video__art {
   opacity: 0;
 }
+.ascii-video--bg {
+  cursor: default;
+  background: transparent;
+  pointer-events: none;
+}
 .ascii-video:focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 4px;
 }
+
+/* <HeroField>: the home hero's ASCII field behind a whole hero, full-bleed (viewport wide).
+   It runs past the hero above and below and fades out on all four sides, so it has no visible edge.
+   The hero must be positioned. */
+.hero-rain {
+  position: absolute;
+  top: -140px;
+  bottom: -140px;
+  left: calc(50% - 50vw);
+  width: 100vw;
+  z-index: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(transparent, #000 24%, #000 66%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent),
+    linear-gradient(transparent, #000 24%, #000 66%, transparent);
+  mask-composite: intersect;
+}
+.hero-rain ~ * {
+  position: relative;
+  z-index: 1;
+}
+
+/* hero parts that wait for the banner's intro to finish (the banner sets data-hero-done on [data-hero]) */
+.hero-reveal {
+  transition: opacity 0.5s ease calc(var(--rv, 0) * 0.08s), transform 0.5s ease calc(var(--rv, 0) * 0.08s);
+}
+[data-hero-wait]:not([data-hero-done]) .hero-reveal {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal { transition: none; }
+  [data-hero-wait]:not([data-hero-done]) .hero-reveal { opacity: 1; transform: none; pointer-events: auto; }
+}
+
+/* a faint field behind a page area */
+.hero-rain.hero-rain--soft { opacity: 0.35; }
+/* ...fixed to the viewport, behind a whole page: constant cost and the same symbol size on every page */
+.hero-rain.hero-rain--fixed {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* hero text + extras fade in after the banner has started filling (same timing on Work, About, Marketing) */
+.hero-text-in { animation: hero-text-in 0.8s ease 2.2s both; }
+@keyframes hero-text-in { from { opacity: 0; transform: translateY(8px); } }
+@media (prefers-reduced-motion: reduce) { .hero-text-in { animation: none; } }

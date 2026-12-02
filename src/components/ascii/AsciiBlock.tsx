@@ -49,8 +49,11 @@ export function AsciiBanner({
   tone = "ink",
   size,
   className = "",
+  assemble = false,
 }: {
   word: string;
+  /** glyphs fly in and assemble into the word (plays once when visible) */
+  assemble?: boolean;
   tone?: AsciiTone;
   /** max height (any CSS length) */
   size?: string;
@@ -61,6 +64,7 @@ export function AsciiBanner({
     <AsciiWord
       word={word}
       gain={TONE_GAIN[tone]}
+      assemble={assemble}
       className={`ascii-banner ${className}`.trim()}
       style={size ? ({ ["--aw-max" as string]: size } as CSSProperties) : undefined}
     />

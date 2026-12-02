@@ -5,6 +5,7 @@ import { siteFontVars } from "@/lib/siteFonts";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooterServer } from "@/components/layout/SiteFooterServer";
 import { PageTransition } from "@/components/site/PageTransition";
+import { HeroField } from "@/components/ascii/HeroField";
 
 export const viewport: Viewport = {
   themeColor: "#0a0a0a",
@@ -20,7 +21,11 @@ export default function SiteLayout({
     <div className={`site ${siteFontVars}`}>
       <SiteHeader />
       <PageTransition>
-        <main id="main">{children}</main>
+        <main id="main">
+          {/* one faint field, fixed behind every page; the page content sits above it */}
+          <HeroField className="hero-rain--soft hero-rain--fixed" />
+          {children}
+        </main>
         <SiteFooterServer />
       </PageTransition>
     </div>

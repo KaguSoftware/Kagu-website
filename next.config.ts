@@ -1,4 +1,7 @@
 import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 
 const nextConfig: NextConfig = {
   images: {
@@ -17,6 +20,8 @@ const nextConfig: NextConfig = {
     ];
   },
   experimental: {
+    // 404 for URLs outside both root layouts (public site and admin).
+    globalNotFound: true,
     serverActions: {
       // Pasted screenshots in /admin/learnings upload through a Server Action;
       // the 1MB default rejects most PNGs.
@@ -25,4 +30,4 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+export default withNextIntl(nextConfig);

@@ -1,0 +1,436 @@
+{
+  "meta": {
+    "title": "Kagu — Software, done right.",
+    "description": "Websites, apps and AI. Built properly by Kagu, Istanbul."
+  },
+  "nav": {
+    "home": "Home",
+    "work": "Work",
+    "marketing": "Marketing",
+    "about": "About",
+    "contact": "Contact",
+    "homeAria": "Kagu home",
+    "mainAria": "Main",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "siteMenu": "Site menu",
+    "menuAria": "Menu",
+    "city": "Istanbul"
+  },
+  "langSwitcher": {
+    "label": "Language",
+    "current": "Current language: {language}"
+  },
+  "footer": {
+    "tagline": "Software, built with care. Websites, platforms and the tools behind them.",
+    "navAria": "Footer",
+    "navigate": "Navigate",
+    "guidesEn": "Guides",
+    "guidesTr": "Guides (Turkish)",
+    "guides": {
+      "websitePricing": "Website pricing",
+      "platformCost": "Platform cost",
+      "multilingual": "Multilingual sites",
+      "adminSystems": "Admin systems",
+      "boutiqueTools": "Boutique tools"
+    },
+    "sayHello": "Say hello"
+  },
+  "legalStrip": {
+    "aria": "Legal",
+    "links": {
+      "about": "About",
+      "distanceSales": "Distance Sales Agreement",
+      "deliveryReturns": "Delivery & Return Terms",
+      "privacy": "Privacy Policy"
+    },
+    "ssl": "Secure payment · SSL",
+    "copy": "© {year} Kagu · Istanbul"
+  },
+  "notFound": {
+    "metaTitle": "Not found, Kagu",
+    "title": "Page not found.",
+    "body": "The page you are looking for has moved, or never existed.",
+    "cta": "Back home"
+  },
+  "oneLiners": {
+    "sabrina-turizm": "Tours, booked online.",
+    "upperdeck": "A menu you order from.",
+    "genbuzz": "AI writes the paperwork.",
+    "vize-makinesi": "Visa rules, made simple.",
+    "four": "Our own iPhone app."
+  },
+  "home": {
+    "meta": {
+      "title": "Kagu — Software, done right.",
+      "description": "Kagu builds websites, apps and AI tools for businesses, and looks after them for you."
+    },
+    "hero": {
+      "eyebrow": "Kagu Software, Istanbul",
+      "title": "Software, done right.",
+      "sub": "Websites, apps and AI. Built properly, and looked after.",
+      "ctaTalk": "Let’s talk",
+      "ctaWork": "Our work",
+      "groups": {
+        "apps": {
+          "title": "Apps",
+          "text": "Phone, tablet, computer."
+        },
+        "platforms": {
+          "title": "Platforms",
+          "text": "Run your business."
+        },
+        "hosting": {
+          "title": "Hosting",
+          "text": "Handled for you."
+        },
+        "ai": {
+          "title": "AI",
+          "text": "Smart helpers."
+        }
+      }
+    },
+    "work": {
+      "label": "Selected work",
+      "title": "Things we’ve built",
+      "empty": "New projects land here soon."
+    },
+    "closing": {
+      "label": "Start a project",
+      "title": "Got an idea?",
+      "cta": "Let’s talk"
+    }
+  },
+  "work": {
+    "meta": {
+      "title": "Work — Kagu",
+      "description": "Apps, platforms and smart helpers we have built. See what we made."
+    },
+    "h1": "Work",
+    "categoriesAria": "Categories",
+    "title": "Things we made, and still look after.",
+    "lede": "Apps, platforms and smart helpers.",
+    "previewAlt": "{client} preview",
+    "empty": "New work lands here soon.",
+    "alsoDesign": "We also design.",
+    "ctaTitle": "Got an idea?",
+    "cta": "Let’s talk",
+    "groupHead": {
+      "group": "GROUP",
+      "inside": "What’s inside",
+      "close": "Close",
+      "cta": "Let’s talk"
+    },
+    "groups": {
+      "apps": {
+        "title": "Apps",
+        "line": "Phone, tablet, computer.",
+        "tags": [
+          "Phone",
+          "iPad",
+          "Mac",
+          "Windows",
+          "Shop tills"
+        ],
+        "more": {
+          "intro": "One team, every screen.",
+          "items": [
+            {
+              "title": "iPhone and iPad",
+              "text": "Apps people keep on their home screen."
+            },
+            {
+              "title": "Mac and Windows",
+              "text": "Desktop tools for the office or the shop."
+            },
+            {
+              "title": "Shop tills",
+              "text": "Sell, print and take payment on one screen."
+            },
+            {
+              "title": "Screens that feel alive",
+              "text": "Fast, smooth front-end with motion that feels right."
+            }
+          ],
+          "note": "We design it too."
+        }
+      },
+      "platforms": {
+        "title": "Platforms",
+        "line": "Run your business.",
+        "tags": [
+          "CRM",
+          "Online shops",
+          "Bookings",
+          "Stock",
+          "Admin tools",
+          "Dashboards"
+        ],
+        "more": {
+          "intro": "The system behind your business.",
+          "items": [
+            {
+              "title": "Online shops",
+              "text": "Sell on your own site, with your own look."
+            },
+            {
+              "title": "Bookings",
+              "text": "Let people book and pay without a phone call."
+            },
+            {
+              "title": "Customers",
+              "text": "A CRM that keeps every chat and order in one place."
+            },
+            {
+              "title": "Stock and orders",
+              "text": "Know what you have and what to reorder."
+            },
+            {
+              "title": "Admin tools and dashboards",
+              "text": "A control panel made for your team."
+            }
+          ],
+          "note": "Built around how you work, not from a template."
+        }
+      },
+      "hosting": {
+        "title": "Hosting",
+        "line": "Handled for you.",
+        "tags": [
+          "Supabase",
+          "Vercel",
+          "Your own servers",
+          "Moving old systems",
+          "Upkeep"
+        ],
+        "emptyNote": "We host it and keep it running.",
+        "more": {
+          "intro": "We keep it running.",
+          "items": [
+            {
+              "title": "Supabase and Vercel",
+              "text": "Fast, safe, and easy to grow."
+            },
+            {
+              "title": "Your own servers",
+              "text": "Self-host it if you want to own everything."
+            },
+            {
+              "title": "Moving old systems",
+              "text": "Bring old software somewhere new, with your data."
+            },
+            {
+              "title": "Upkeep",
+              "text": "Updates, backups, and someone to call."
+            }
+          ],
+          "note": "Everything we build can be self-hosted or run on Supabase."
+        }
+      },
+      "ai": {
+        "title": "AI",
+        "line": "Smart helpers.",
+        "tags": [
+          "Chatbots",
+          "Search your files",
+          "Automation"
+        ],
+        "more": {
+          "intro": "Helpers that do the boring bits.",
+          "items": [
+            {
+              "title": "Chat helpers",
+              "text": "Answer customers on your site, any time."
+            },
+            {
+              "title": "Search your files",
+              "text": "Ask a question, get the answer from your own documents."
+            },
+            {
+              "title": "Automation",
+              "text": "Forms, emails and reports done for you."
+            },
+            {
+              "title": "AI inside your app",
+              "text": "Smart features, added only where they help."
+            }
+          ],
+          "note": "You stay in charge. The helper does the legwork."
+        }
+      }
+    }
+  },
+  "case": {
+    "notFoundTitle": "Not found — Kagu",
+    "metaTitle": "{client} — Kagu",
+    "previewAlt": "{client} preview",
+    "spec": {
+      "client": "Client",
+      "sector": "Sector",
+      "year": "Year",
+      "role": "Role",
+      "stack": "Stack"
+    },
+    "back": "Work",
+    "case": "Case",
+    "visit": "Visit site",
+    "moreAria": "More projects",
+    "previous": "Previous",
+    "next": "Next project"
+  },
+  "about": {
+    "meta": {
+      "title": "About — Kagu",
+      "description": "Meet the Kagu team. We build software, then look after it."
+    },
+    "h1": "About Kagu",
+    "title": "We stay after the launch.",
+    "lead": "We build software, then look after it.",
+    "missionLabel": "Mission & principles",
+    "membersLabel": "Members",
+    "empty": "The team page is being set up. Say hello in the meantime.",
+    "close": "Close"
+  },
+  "contact": {
+    "meta": {
+      "title": "Contact — Kagu",
+      "description": "Say hello to Kagu. Email us, message us, or write here."
+    },
+    "title": "Let’s build it.",
+    "sub": "We reply within a day.",
+    "city": "Istanbul",
+    "whatsappMessage": "Hi, I saw the marketing page on your site and I'd like to talk.",
+    "rows": {
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "messageUs": "Message us",
+      "phone": "Phone"
+    }
+  },
+  "contactForm": {
+    "title": "Tell us about it.",
+    "titleMarketing": "Tell us about your brand.",
+    "typeLabel": "What is it?",
+    "typePlaceholder": "Choose one",
+    "types": {
+      "app": "App",
+      "platform": "Platform",
+      "hosting": "Hosting",
+      "ai": "AI",
+      "notSure": "Not sure"
+    },
+    "name": "Name",
+    "email": "Email",
+    "message": "A few words",
+    "errors": {
+      "name": "Add your name.",
+      "email": "Add an email so we can reply.",
+      "message": "Say a few words."
+    },
+    "send": "Send",
+    "sending": "Sending…",
+    "note": "No spam. Just a reply.",
+    "failed": "Couldn’t send.",
+    "emailInstead": "Email us instead.",
+    "thanks": "Thanks.",
+    "soon": "We’ll reply soon."
+  },
+  "marketing": {
+    "meta": {
+      "title": "Marketing — Kagu",
+      "description": "Marketing from Kagu. Google, social and ads, kept simple."
+    },
+    "h1": "Marketing",
+    "title": "People are already searching for what you do.",
+    "lede": "Get found.",
+    "cta": "Let’s talk",
+    "reelLabel": "Kagu brand reel",
+    "reelCaption": "Hover to watch (tap on mobile)",
+    "services": {
+      "google": {
+        "title": "Google",
+        "line": "Show up first.",
+        "items": [
+          {
+            "name": "Search",
+            "text": "Your site shows up when people look for what you do."
+          },
+          {
+            "name": "Maps",
+            "text": "Your business listing set up and kept fresh."
+          },
+          {
+            "name": "Reviews",
+            "text": "Easy ways to ask happy customers to say so."
+          },
+          {
+            "name": "Speed",
+            "text": "A fast site, so people stay and Google notices."
+          }
+        ]
+      },
+      "social": {
+        "title": "Social",
+        "line": "Look good there.",
+        "items": [
+          {
+            "name": "Posts",
+            "text": "Photos, short videos and stories that look like you."
+          },
+          {
+            "name": "Steady rhythm",
+            "text": "A calm plan, so you show up every week."
+          },
+          {
+            "name": "Your look",
+            "text": "One style across every profile."
+          },
+          {
+            "name": "Replies",
+            "text": "Comments and messages answered kindly and fast."
+          }
+        ]
+      },
+      "ads": {
+        "title": "Ads",
+        "line": "That pay off.",
+        "items": [
+          {
+            "name": "Google and Meta",
+            "text": "Ads on the places your customers already are."
+          },
+          {
+            "name": "Landing pages",
+            "text": "A page made for one job, so visits turn into messages."
+          },
+          {
+            "name": "Watching the spend",
+            "text": "We cut what does not work and keep what does."
+          },
+          {
+            "name": "Plain reports",
+            "text": "What you spent, what you got, in words."
+          }
+        ]
+      }
+    },
+    "stepsTitle": "How it goes",
+    "steps": {
+      "talk": {
+        "title": "Talk",
+        "text": "Tell us what you sell and who buys it."
+      },
+      "plan": {
+        "title": "Plan",
+        "text": "We pick what is worth doing and what is not."
+      },
+      "run": {
+        "title": "Run",
+        "text": "We do the work and show you what happened."
+      }
+    },
+    "withSite": "We build the site too, so it all fits together.",
+    "seeWork": "See our work",
+    "ctaTitle": "Got an idea?"
+  }
+}

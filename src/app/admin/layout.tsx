@@ -1,9 +1,12 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import Link from "next/link";
+import "../globals.css";
 import "@/styles/admin.css";
 import "@/styles/admin-controls.css";
 import { cookies } from "next/headers";
+import { Analytics } from "@vercel/analytics/next";
 import { siteFontVars } from "@/lib/siteFonts";
+import { rootFontVars } from "@/lib/rootFonts";
 import { KaguMark } from "@/components/KaguMark";
 import { getAdminUser } from "@/lib/supabase/auth";
 import { createClient } from "@/lib/supabase/server";
@@ -21,7 +24,26 @@ export const metadata: Metadata = {
   robots: { index: false, follow: false },
 };
 
-export default async function AdminLayout({
+export const viewport: Viewport = {
+  themeColor: "#14161d",
+  width: "device-width",
+  initialScale: 1,
+};
+
+/* Root layout of the admin CMS: English-only and LTR. The public site's root
+   layout lives in src/app/[locale]/layout.tsx. */
+export default function AdminRootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" dir="ltr" style={{ scrollbarGutter: "stable" }} className={rootFontVars}>
+      <body className="min-h-svh antialiased">
+        <AdminLayout>{children}</AdminLayout>
+        <Analytics />
+      </body>
+    </html>
+  );
+}
+
+async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;

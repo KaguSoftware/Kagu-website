@@ -117,6 +117,7 @@ html:has(.site)::-webkit-scrollbar-thumb:hover,
   flex-direction: column;
   min-width: 0;
   background: var(--bg);
+  overflow-x: clip; /* full-bleed hero rain (100vw) must not add a sideways scrollbar */
 }
 .page-stage > main {
   flex: 1 0 auto;
@@ -202,8 +203,8 @@ html:has(.site)::-webkit-scrollbar-thumb:hover,
   padding: 0 20px;
   border-radius: 999px;
   border: 0;
-  background: var(--ink);
-  color: var(--bg) !important;
+  background: #ffffff;
+  color: #000000 !important;
   font-family: var(--sans);
   font-size: 15px;
   font-weight: 500;
@@ -240,25 +241,23 @@ html:has(.site)::-webkit-scrollbar-thumb:hover,
 .site-footer a:hover {
   color: var(--ink);
 }
-/* the turning ASCII Kagu mark, centrepiece above the wordmark */
-.site-footer__art {
-  position: relative;
+/* lockup: the turning ASCII mark at the left, KAGU as the same ray-traced slab at the right */
+.site-footer__lockup {
+  display: flex;
+  align-items: center;
+  gap: clamp(4px, 2vw, 28px);
+  margin-bottom: clamp(32px, 5vw, 64px);
   pointer-events: none;
-  margin-bottom: clamp(8px, 2vw, 24px);
 }
-.site-footer__logo {
-  display: block;
-  width: min(100%, 880px);
-  height: clamp(200px, 30vw, 380px);
-  margin-inline: auto;
+/* two classes: .ascii-logo's height:100% (ascii.css) would otherwise win and collapse them to 0 */
+.site-footer .site-footer__logo {
+  flex: 0 0 clamp(120px, 28%, 340px);
+  height: clamp(130px, 21vw, 300px);
 }
-/* the wordmark: a full-width serif slab in ASCII */
-.site-footer__word {
-  position: relative;
-  margin-bottom: clamp(40px, 6vw, 72px);
-}
-.site-footer .site-footer__banner {
-  --aw-max: 320px;
+.site-footer .site-footer__wordlogo {
+  flex: 1 1 0;
+  min-width: 0;
+  height: clamp(130px, 21vw, 300px);
 }
 .site-footer__cols {
   display: grid;
@@ -315,6 +314,7 @@ html:has(.site)::-webkit-scrollbar-thumb:hover,
 
 /* legal strip (iyzico-required): every element must stay; styling is ours */
 .site-legal {
+  background: var(--bg); /* solid: the footer rain stops above this strip */
   border-top: 1px solid var(--line);
   color: var(--muted);
   padding-block: 24px calc(env(safe-area-inset-bottom, 0px) + 28px);
@@ -406,20 +406,80 @@ html:has(.site)::-webkit-scrollbar-thumb:hover,
 }
 
 /* ---- glass ----
-   .glass        cheap: translucent fill + hairline highlight + inner sheen. No blur,
-                 so it costs nothing over animated canvases. Use freely.
-   .glass--blur  adds a real backdrop blur. Expensive over moving content: only on
-                 SMALL surfaces (header, a hero plaque), never on large areas. */
+   .glass        frosted glass: a light translucent fill, a bright rim and top highlight, and a blur that
+                 brightens what it covers, so the field behind shows through soft.
+   .glass--blur  the darker blurred glass the header uses (small surface only). It resets .glass to its
+                 own look. Blur over moving content is costly: keep glass cards modest in number. */
 .glass {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.025));
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, rgba(255, 255, 255, 0.05) 38%, rgba(255, 255, 255, 0.03) 62%, rgba(255, 255, 255, 0.1) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%) brightness(1.25);
+  backdrop-filter: blur(18px) saturate(160%) brightness(1.25);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 28px rgba(255, 255, 255, 0.05),
+    0 24px 60px -24px rgba(0, 0, 0, 0.9);
+}
+.glass--blur {
+  background: linear-gradient(180deg, rgba(20, 20, 20, 0.55), rgba(10, 10, 10, 0.4));
   border: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.12),
     inset 0 -1px 0 rgba(255, 255, 255, 0.03),
     0 20px 60px -30px rgba(0, 0, 0, 0.9);
-}
-.glass--blur {
-  background: linear-gradient(180deg, rgba(20, 20, 20, 0.55), rgba(10, 10, 10, 0.4));
   -webkit-backdrop-filter: blur(14px) saturate(120%);
   backdrop-filter: blur(14px) saturate(120%);
+}
+
+/* ------------------------------------------------------------------------
+   Right-to-left (Persian, Arabic). <html dir> is set per locale in
+   src/app/[locale]/layout.tsx. Layout uses logical properties
+   (inset-inline-*, margin-inline-*, text-align: start/end); what's left is here.
+   ------------------------------------------------------------------------ */
+:root {
+  --dir: 1; /* multiply horizontal motion by this so it mirrors in RTL */
+}
+[dir="rtl"] {
+  --dir: -1;
+}
+
+/* arrows that point "forward" / "back" flip with the reading direction */
+[dir="rtl"] .dir-arrow {
+  display: inline-block;
+  scale: -1 1;
+}
+
+/* underline sweeps start from the reading side */
+[dir="rtl"] .site-header__links a::after,
+[dir="rtl"] .site-sheet__nav a::after {
+  transform-origin: right;
+}
+
+/* ASCII art, canvases and the WebGL field are pictures, not text: never mirror */
+[dir="rtl"] .ascii,
+[dir="rtl"] .ascii-art,
+[dir="rtl"] .ascii-banner,
+[dir="rtl"] .ascii-word,
+[dir="rtl"] .ascii-logo,
+[dir="rtl"] .ascii-field,
+[dir="rtl"] .ascii-video,
+[dir="rtl"] .ascii-reveal,
+[dir="rtl"] .hero-rain,
+[dir="rtl"] pre {
+  direction: ltr;
+}
+
+/* Persian/Arabic: Vazirmatn for headlines, body and the small mono labels.
+   Joined scripts break with tight or wide tracking and forced uppercase. */
+:lang(fa) .site,
+:lang(ar) .site {
+  --serif: var(--font-arabic), var(--font-maname), Georgia, serif;
+  --sans: var(--font-arabic), var(--font-geist), system-ui, sans-serif;
+  --mono: var(--font-jetbrains), var(--font-arabic), ui-monospace, monospace;
+}
+:lang(fa) .site :where(h1, h2, h3, p, a, span, li, button, label, small, dt, dd),
+:lang(ar) .site :where(h1, h2, h3, p, a, span, li, button, label, small, dt, dd) {
+  letter-spacing: normal;
 }

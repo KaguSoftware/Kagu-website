@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import { NavLink } from "@/components/site/NavLink";
-import { usePathname } from "next/navigation";
+import { usePathname } from "@/i18n/navigation";
 import { KaguMark } from "@/components/KaguMark";
 import { MenuButton, MobileNav } from "./MobileNav";
+import { LocaleSwitcher } from "@/components/site/LocaleSwitcher";
 import { navItems, contactHref } from "./navItems";
 
 /*
@@ -15,6 +17,7 @@ import { navItems, contactHref } from "./navItems";
   position:fixed box. Styles: src/styles/site-header.css.
 */
 export function SiteHeader() {
+  const t = useTranslations("nav");
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
@@ -43,12 +46,12 @@ export function SiteHeader() {
       >
         <div className="site-wrap">
          <div className="site-header__shell glass glass--blur">
-          <NavLink href="/" className="site-brand" aria-label="Kagu home" onClick={close}>
+          <NavLink href="/" className="site-brand" aria-label={t("homeAria")} onClick={close}>
             <KaguMark variant="outline" height={16} />
-            <span>kagu</span>
+            <span dir="ltr">kagu</span>
           </NavLink>
 
-          <nav className="site-header__links" aria-label="Main">
+          <nav className="site-header__links" aria-label={t("mainAria")}>
             {navItems.map((item) => {
               const active =
                 pathname === item.href || pathname?.startsWith(`${item.href}/`);
@@ -58,12 +61,13 @@ export function SiteHeader() {
                   href={item.href}
                   aria-current={active ? "page" : undefined}
                 >
-                  {item.label}
+                  {t(item.key)}
                 </NavLink>
               );
             })}
+            <LocaleSwitcher />
             <NavLink href={contactHref} className="site-btn">
-              Contact
+              {t("contact")}
             </NavLink>
           </nav>
 

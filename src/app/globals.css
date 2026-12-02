@@ -141,25 +141,6 @@ h1, h2, h3, h4, .display {
   border-bottom-color: var(--mint-text);
 }
 
-/* Skip link */
-.skip-link {
-  position: absolute;
-  top: -100px;
-  left: var(--space-4);
-  background: var(--ink);
-  color: var(--paper);
-  padding: var(--space-2) var(--space-4);
-  font-family: var(--font-mono);
-  font-size: var(--type-sm);
-  text-transform: uppercase;
-  letter-spacing: var(--tracking-eyebrow);
-  z-index: var(--z-overlay);
-  transition: top 180ms var(--ease-arc);
-}
-.skip-link:focus {
-  top: var(--space-4);
-}
-
 /* ---------------------------------------------------------------------------
    Markdown body (/admin/learnings) — flow rhythm the react-markdown components
    map can't express cleanly, plus hljs token colors hand-tuned to the dark

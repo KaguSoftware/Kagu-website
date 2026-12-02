@@ -23,11 +23,14 @@ export function AsciiVideo({
   label,
   fontSize = 6,
   className = "",
+  background = false,
 }: {
   src: string;
   label: string;
   fontSize?: number;
   className?: string;
+  /** decorative backdrop: always ASCII, not interactive, hidden from assistive tech */
+  background?: boolean;
 }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -64,22 +67,27 @@ export function AsciiVideo({
     return () => io.disconnect();
   }, [reduce]);
 
+  const interactive = !background;
   return (
     <div
       ref={wrapRef}
-      className={`ascii-video${real || reduce ? " is-real" : ""} ${className}`.trim()}
-      onPointerEnter={(e) => e.pointerType === "mouse" && setReal(true)}
-      onPointerLeave={(e) => e.pointerType === "mouse" && setReal(false)}
-      onClick={() => setReal((r) => !r)}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          setReal((r) => !r);
-        }
-      }}
-      role="button"
-      tabIndex={0}
-      aria-label={`${label}: ${real ? "showing the video" : "showing it as ASCII"}. Press to switch.`}
+      className={`ascii-video${(real || reduce) && interactive ? " is-real" : ""}${background ? " ascii-video--bg" : ""} ${className}`.trim()}
+      {...(interactive
+        ? {
+            onPointerEnter: (e: React.PointerEvent) => e.pointerType === "mouse" && setReal(true),
+            onPointerLeave: (e: React.PointerEvent) => e.pointerType === "mouse" && setReal(false),
+            onClick: () => setReal((r) => !r),
+            onKeyDown: (e: React.KeyboardEvent) => {
+              if (e.key === "Enter" || e.key === " ") {
+                e.preventDefault();
+                setReal((r) => !r);
+              }
+            },
+            role: "button",
+            tabIndex: 0,
+            "aria-label": `${label}: ${real ? "showing the video" : "showing it as ASCII"}. Press to switch.`,
+          }
+        : { "aria-hidden": true })}
     >
       {!reduce && (
         <GlAsciiField
@@ -103,7 +111,7 @@ export function AsciiVideo({
         loop
         playsInline
         preload={near ? "auto" : "none"}
-        controls={reduce}
+        controls={reduce && interactive}
         aria-hidden={!reduce}
       />
     </div>

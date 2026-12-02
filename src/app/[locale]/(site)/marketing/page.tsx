@@ -1,89 +1,37 @@
 import type { Metadata } from "next";
+import { Scramble } from "@/components/ascii/Scramble";
+import { Typewriter } from "@/components/ascii/Typewriter";
 import { NavLink } from "@/components/site/NavLink";
-import { AsciiBlock } from "@/components/ascii/AsciiBlock";
+import { AsciiBanner, AsciiBlock } from "@/components/ascii/AsciiBlock";
 import { AsciiVideo } from "@/components/ascii/AsciiVideo";
 import { frame, rule, spark } from "@/components/ascii/asciiArt";
 import { GroupIcon } from "@/components/site/work/GroupIcon";
-import { pageMetadata, webPageJsonLd } from "@/lib/seo";
+import { getTranslations, setRequestLocale } from "next-intl/server";
+import { asLocale } from "@/i18n/routing";
+import { localizedMetadata, localePath, webPageJsonLd, type PageLang } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
 import "@/components/site/work/work.css";
 import "@/components/site/marketing/marketing.css";
 
-const TITLE = "Marketing — Kagu";
-const DESCRIPTION = "Marketing from Kagu. Google, social and ads, kept simple.";
+export async function generateMetadata({ params }: PageProps<"/[locale]/marketing">): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale: asLocale(locale), namespace: "marketing.meta" });
+  return localizedMetadata({
+    title: t("title"),
+    description: t("description"),
+    path: "/marketing",
+    locale: locale as PageLang,
+  });
+}
 
-export const metadata: Metadata = pageMetadata({
-  title: TITLE,
-  description: DESCRIPTION,
-  path: "/marketing",
-  lang: "en",
-});
-
+/* Service copy lives in messages (marketing.services.<id>); structure here. */
 const SERVICES = [
-  {
-    id: "google",
-    title: "Google",
-    line: "Show up first.",
-    piece: "ribbon",
-    items: [
-      {
-        name: "Search",
-        text: "Your site shows up when people look for what you do.",
-      },
-      { name: "Maps", text: "Your business listing set up and kept fresh." },
-      { name: "Reviews", text: "Easy ways to ask happy customers to say so." },
-      {
-        name: "Speed",
-        text: "A fast site, so people stay and Google notices.",
-      },
-    ],
-  },
-  {
-    id: "social",
-    title: "Social",
-    line: "Look good there.",
-    piece: "fold",
-    items: [
-      {
-        name: "Posts",
-        text: "Photos, short videos and stories that look like you.",
-      },
-      {
-        name: "Steady rhythm",
-        text: "A calm plan, so you show up every week.",
-      },
-      { name: "Your look", text: "One style across every profile." },
-      {
-        name: "Replies",
-        text: "Comments and messages answered kindly and fast.",
-      },
-    ],
-  },
-  {
-    id: "ads",
-    title: "Ads",
-    line: "That pay off.",
-    piece: "wing",
-    items: [
-      {
-        name: "Google and Meta",
-        text: "Ads on the places your customers already are.",
-      },
-      {
-        name: "Landing pages",
-        text: "A page made for one job, so visits turn into messages.",
-      },
-      {
-        name: "Watching the spend",
-        text: "We cut what does not work and keep what does.",
-      },
-      {
-        name: "Plain reports",
-        text: "What you spent, what you got, in words.",
-      },
-    ],
-  },
+  { id: "google", piece: "ribbon" },
+  { id: "social", piece: "fold" },
+  { id: "ads", piece: "wing" },
 ] as const;
+
+type ServiceCopy = { title: string; line: string; items: { name: string; text: string }[] };
 
 /* ASCII charts, plain characters only */
 const bar = (n: number, w = 30) => "#".repeat(n) + ".".repeat(w - n);
@@ -125,45 +73,48 @@ const CHARTS: Record<string, string> = {
   ),
 };
 
-const STEPS = [
-  { title: "Talk", text: "Tell us what you sell and who buys it." },
-  { title: "Plan", text: "We pick what is worth doing and what is not." },
-  { title: "Run", text: "We do the work and show you what happened." },
-] as const;
+const STEPS = ["talk", "plan", "run"] as const;
 
-export default function MarketingPage() {
+export default async function MarketingPage({ params }: PageProps<"/[locale]/marketing">) {
+  const { locale } = await params;
+  setRequestLocale(asLocale(locale));
+  const t = await getTranslations("marketing");
+  const copy = t.raw("services" as never) as Record<(typeof SERVICES)[number]["id"], ServiceCopy>;
+  const services = SERVICES.map((s) => ({ ...s, ...copy[s.id] }));
   return (
     <>
       <JsonLd
         data={webPageJsonLd({
-          title: TITLE,
-          description: DESCRIPTION,
-          path: "/marketing",
-          lang: "en",
+          title: t("meta.title"),
+          description: t("meta.description"),
+          path: localePath("/marketing", locale as PageLang),
+          lang: locale as PageLang,
         })}
       />
 
-      <section className="site-wrap mk-hero">
-        <div className="mk-hero__text">
-          <h1>Marketing</h1>
-          <p>Get found.</p>
+      <section className="site-wrap mk-hero" data-hero data-hero-wait>
+        <AsciiBanner word="MARKETING" tone="shimmer" assemble className="mk-banner" />
+        <div className="mk-hero__text hero-text-in">
+          <h1 className="sr-only">{t("h1")}</h1>
+          <h2 className="mk-hero__title"><Typewriter text={t("title")} delay={2300} speed={45} cursor /></h2>
+          <p><Scramble text={t("lede")} duration={700} delay={2200} random immediate /></p>
           <NavLink href="/contact?topic=marketing" className="site-btn">
-            Let&apos;s talk
+            {t("cta")}
           </NavLink>
         </div>
-        <figure className="mk-reel">
+        <figure className="mk-reel hero-text-in">
           <AsciiVideo
             src="/marketing/vision-reel.mp4"
-            label="Kagu brand reel"
+            label={t("reelLabel")}
             fontSize={6}
             className="mk-reel__video"
           />
-          <figcaption>Hover to watch (tap on mobile)</figcaption>
+          <figcaption>{t("reelCaption")}</figcaption>
         </figure>
       </section>
 
       <div className="site-wrap">
-        {SERVICES.map((s) => (
+        {services.map((s) => (
           <section key={s.id} className="mk-svc" aria-labelledby={`mk-${s.id}`}>
             <div className="mk-svc__head">
               <GroupIcon piece={s.piece} className="mk-svc__ic" />
@@ -183,31 +134,31 @@ export default function MarketingPage() {
         ))}
 
         <section className="mk-steps" aria-labelledby="mk-steps-h">
-          <h2 id="mk-steps-h">How it goes</h2>
+          <h2 id="mk-steps-h">{t("stepsTitle")}</h2>
           <ol className="mk-steps__list">
             {STEPS.map((s, i) => (
-              <li key={s.title} className="glass">
+              <li key={s} className="glass">
                 <span className="mk-steps__n" aria-hidden="true">
                   {i + 1}
                 </span>
-                <h3>{s.title}</h3>
-                <p>{s.text}</p>
+                <h3>{t(`steps.${s}.title`)}</h3>
+                <p>{t(`steps.${s}.text`)}</p>
               </li>
             ))}
           </ol>
         </section>
 
         <section className="mk-with">
-          <p>We build the site too, so it all fits together.</p>
-          <NavLink href="/work" className="mk-with__link">
-            See our work <span aria-hidden="true">&rarr;</span>
+          <p>{t("withSite")}</p>
+          <NavLink href="/work" className="site-btn">
+            {t("seeWork")} <span className="dir-arrow" aria-hidden="true">&rarr;</span>
           </NavLink>
         </section>
 
         <section className="mk-close">
-          <h2>Got an idea?</h2>
+          <h2>{t("ctaTitle")}</h2>
           <NavLink href="/contact?topic=marketing" className="site-btn">
-            Let&apos;s talk
+            {t("cta")}
           </NavLink>
         </section>
       </div>

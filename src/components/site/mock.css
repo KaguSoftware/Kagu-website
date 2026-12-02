@@ -1,0 +1,21 @@
+/* Device mockups shared by /work and the home page: a phone for mobile projects, a monitor for sites.
+   The frame wraps the project's preview at its own proportions, so nothing is cropped and the monitor
+   is exactly as wide and tall as the photo. Thumb boxes are size containers so the image can be capped
+   in cqw / cqh to fit the box. */
+.work-thumb, .row__thumb { container-type: size; }
+
+.mock { position: relative; display: block; width: fit-content; max-width: 100%; background: #0b0b0b; border: 1px solid #3c3c3c; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55); }
+.mock__screen { position: relative; display: block; overflow: hidden; background: #000; line-height: 0; }
+.mock__img { display: block; width: auto; height: auto; }
+
+.mock--phone { padding: 5px; border-radius: 24px; }
+.mock--phone .mock__screen { border-radius: 19px; }
+.mock--phone .mock__img { max-height: 76cqh; max-width: 44cqw; }
+.mock--phone::before { content: ""; position: absolute; z-index: 2; top: 10px; left: 50%; width: 28%; height: 3.4%; transform: translateX(-50%); border-radius: 99px; background: #000; }
+
+.mock--monitor { padding: 6px; border-radius: 10px; margin-bottom: 22px; }
+.mock--monitor .mock__screen { border-radius: 5px; }
+.mock--monitor .mock__img { max-width: 72cqw; max-height: 62cqh; }
+.mock--monitor::after { content: ""; position: absolute; top: calc(100% + 1px); left: 50%; width: 15%; height: 12px; transform: translateX(-50%); background: linear-gradient(#303030, #1d1d1d); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
+.mock--monitor::before { content: ""; position: absolute; top: calc(100% + 12px); left: 50%; width: 34%; height: 4px; transform: translateX(-50%); border-radius: 4px; background: linear-gradient(#3a3a3a, #202020); }
+

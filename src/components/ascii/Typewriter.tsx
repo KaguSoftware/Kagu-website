@@ -6,6 +6,7 @@
   Reduced motion → final text, no typing.
 */
 import { useEffect, useState } from "react";
+import { hasJoinedScript } from "./script";
 import "./ascii.css";
 
 export function Typewriter({
@@ -21,7 +22,7 @@ export function Typewriter({
   delay?: number;
   /** ms per character */
   speed?: number;
-  /** show a blinking block cursor after the text (stays when done) */
+  /** show a blinking block cursor after the text (disappears once typing is done) */
   cursor?: boolean;
   onDone?: () => void;
   className?: string;
@@ -30,7 +31,8 @@ export function Typewriter({
 
   useEffect(() => {
     const chars = Array.from(text);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    // reduced motion, or Persian/Arabic (typing letter by letter breaks joined script)
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || hasJoinedScript(text)) {
       const id = requestAnimationFrame(() => {
         setN(chars.length);
         onDone?.();
@@ -51,17 +53,24 @@ export function Typewriter({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [text, delay, speed]);
 
-  const shown = Array.from(text).slice(0, n).join("");
+  const chars = Array.from(text);
+  const shown = chars.slice(0, n).join("");
+  const rest = chars.slice(n).join("");
   return (
     <span className={`tw ${className}`}>
       <span className="site-sr">{text}</span>
       <span className="tw__ghost" aria-hidden="true">
         {text}
-        {cursor && <span className="cursor" />}
       </span>
+      {/* the not-yet-typed letters stay in the flow (invisible), so the lines break exactly as in the final text */}
       <span className="tw__live" aria-hidden="true">
         {shown}
-        {cursor && <span className="cursor" />}
+        {cursor && rest !== "" && (
+          <span className="tw__caret">
+            <span className="cursor" />
+          </span>
+        )}
+        <span className="tw__rest">{rest}</span>
       </span>
     </span>
   );

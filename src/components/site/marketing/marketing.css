@@ -1,5 +1,6 @@
 /* Marketing page: drawn-in logo hero, three service sections, short steps. */
 .mk-hero {
+  position: relative;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 40px;
@@ -10,6 +11,30 @@
   .mk-hero {
     grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
   }
+}
+.mk-hero .mk-banner {
+  --aw-max: clamp(80px, 12vw, 170px);
+  grid-column: 1 / -1;
+  margin-inline: auto;
+}
+.mk-hero__text {
+  display: grid;
+  justify-items: start;
+}
+.site .mk-hero__title {
+  margin: 0;
+  max-width: 16ch;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(30px, 3.6vw, 50px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  padding-block: 0.08em 0.1em; /* the serif's tall ascenders and deep descenders */
+  color: #fff;
+  text-wrap: balance;
+}
+.mk-hero__text .mk-hero__title + p {
+  margin-top: 18px;
 }
 .mk-hero h1 {
   /* fits the 5fr column next to the reel without breaking the word */
@@ -130,7 +155,7 @@
 
 /* how it goes */
 .mk-steps {
-  padding-block: clamp(48px, 7vw, 88px);
+  padding-block: clamp(48px, 7vw, 88px) clamp(8px, 1.5vw, 16px);
   border-top: 1px solid var(--line);
 }
 .mk-steps h2 {
@@ -183,11 +208,10 @@
 .mk-with {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 12px 32px;
   padding-block: 32px;
-  border-top: 1px solid var(--line);
 }
 .mk-with p {
   margin: 0;

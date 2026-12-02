@@ -1,6 +1,19 @@
 import type { MetadataRoute } from "next";
 import { getCases } from "@/lib/content";
-import { SITE_URL, CONTENT_UPDATED } from "@/lib/seo";
+import { SITE_URL, CONTENT_UPDATED, localeAlternates, localePath, type PageLang } from "@/lib/seo";
+
+const LOCALES: PageLang[] = ["en", "tr", "fa", "ar"];
+type Entry = MetadataRoute.Sitemap[number];
+
+/** One entry per locale for a page translated into every language, each
+ *  carrying the full hreflang set. `path` is the unprefixed (English) path. */
+function localized(path: string, rest: Omit<Entry, "url" | "alternates">): Entry[] {
+  const abs = (p: string) => `${SITE_URL}${p === "/" ? "/" : p}`;
+  const languages = Object.fromEntries(
+    Object.entries(localeAlternates(path)).map(([l, p]) => [l, abs(p)]),
+  );
+  return LOCALES.map((l) => ({ url: abs(localePath(path, l)), alternates: { languages }, ...rest }));
+}
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const cases = await getCases();
@@ -8,11 +21,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // The static marketing/SEO pages carry the date their copy was last reviewed.
   const contentDate = new Date(`${CONTENT_UPDATED}T00:00:00Z`);
   return [
-    { url: `${SITE_URL}/`, lastModified: contentDate, changeFrequency: "monthly", priority: 1 },
-    { url: `${SITE_URL}/work`, lastModified, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/marketing`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/about`, lastModified, changeFrequency: "yearly", priority: 0.7 },
-    { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "yearly", priority: 0.7 },
+    // Pages translated into en / tr / fa / ar.
+    ...localized("/", { lastModified: contentDate, changeFrequency: "monthly", priority: 1 }),
+    ...localized("/work", { lastModified, changeFrequency: "monthly", priority: 0.9 }),
+    ...localized("/marketing", { lastModified: contentDate, changeFrequency: "monthly", priority: 0.9 }),
+    ...localized("/about", { lastModified, changeFrequency: "yearly", priority: 0.7 }),
+    ...localized("/contact", { lastModified, changeFrequency: "yearly", priority: 0.7 }),
+    // Single-language pages (root URLs only).
     // SEO cluster pages — TR pages own their cluster, EN pages are the hreflang pair.
     { url: `${SITE_URL}/butik-operator-yazilimi`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/custom-website-fiyati`, lastModified: contentDate, changeFrequency: "monthly", priority: 0.9 },
@@ -29,11 +44,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: `${SITE_URL}/mesafeli-satis`, lastModified, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/teslimat-iade`, lastModified, changeFrequency: "yearly", priority: 0.3 },
     { url: `${SITE_URL}/gizlilik`, lastModified, changeFrequency: "yearly", priority: 0.3 },
-    ...cases.map((c) => ({
-      url: `${SITE_URL}/work/${c.slug}`,
-      lastModified,
-      changeFrequency: "yearly" as const,
-      priority: 0.85,
-    })),
+    ...cases.flatMap((c) =>
+      localized(`/work/${c.slug}`, { lastModified, changeFrequency: "yearly", priority: 0.85 }),
+    ),
   ];
 }

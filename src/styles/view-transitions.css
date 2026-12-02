@@ -2,9 +2,8 @@
   Page transitions (Next 16 / React <ViewTransition>, see components/site/PageTransition.tsx).
   The class names come from PageTransition; the type from NavLink (nav-major / nav-minor).
 
-  MAJOR, two distinct steps (460ms + 630ms):
-    1. the old page drifts back, shrinks and blurs
-    2. only after that, the new page slides up from the bottom
+  MAJOR, both at the same time (about 520ms): the old page drifts back, shrinks
+  and blurs while the new page slides up from the bottom over it.
   MINOR, one quick fade with a small lift (about 250ms): moves inside a section,
   browser back/forward, and anything untagged.
 
@@ -45,32 +44,31 @@
 }
 ::view-transition-old(.page-major-out) {
   transform-origin: 50% 30%;
-  animation: 460ms cubic-bezier(0.4, 0, 0.2, 1) both page-recede;
+  animation: 340ms cubic-bezier(0.4, 0, 0.2, 1) both page-recede;
 }
 ::view-transition-new(.page-major-in) {
-  animation: 630ms cubic-bezier(0.32, 0.72, 0, 1) 460ms both page-rise;
+  /* starts together with the exit: the old page goes back as the new one comes up.
+     The shadow is static (animating it repaints the whole page snapshot every frame). */
+  box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.6);
+  animation: 520ms cubic-bezier(0.22, 1, 0.36, 1) both page-rise;
 }
 :root:active-view-transition-type(nav-major)::view-transition {
-  animation: 460ms ease both page-backdrop;
+  animation: 340ms ease both page-backdrop;
 }
+/* transform + opacity only: no blur, border-radius or shadow animation, so the
+   browser just moves two cached page images on the GPU */
 @keyframes page-recede {
   to {
-    transform: translateY(-1.5%) scale(0.88);
-    filter: blur(10px);
-    opacity: 0.7;
-    border-radius: 28px;
+    transform: translate3d(0, -1.5%, 0) scale(0.9);
+    opacity: 0.6;
   }
 }
 @keyframes page-rise {
   from {
-    transform: translateY(100%);
-    border-radius: 28px 28px 0 0;
-    box-shadow: 0 -24px 60px rgba(0, 0, 0, 0.6);
+    transform: translate3d(0, 100%, 0);
   }
   to {
-    transform: none;
-    border-radius: 0;
-    box-shadow: 0 -24px 60px rgba(0, 0, 0, 0);
+    transform: translate3d(0, 0, 0);
   }
 }
 @keyframes page-backdrop {

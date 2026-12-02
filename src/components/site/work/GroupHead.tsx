@@ -5,12 +5,14 @@
   dialog (a centred card on desktop, a bottom sheet on phones). Native
   <dialog> gives focus trapping and Escape; everything visible is custom.
 */
+import { useTranslations } from "next-intl";
 import { NavLink } from "@/components/site/NavLink";
 import { useRef } from "react";
 import type { ProductGroup } from "@/lib/productGroups";
 import { GroupIcon } from "./GroupIcon";
 
 export function GroupHead({ group: g, index }: { group: ProductGroup; index: number }) {
+  const t = useTranslations("work.groupHead");
   const ref = useRef<HTMLDialogElement>(null);
 
   const open = () => {
@@ -23,7 +25,7 @@ export function GroupHead({ group: g, index }: { group: ProductGroup; index: num
     <div className="work-ghead">
       <span className="work-idx">
         <GroupIcon piece={g.piece} className="work-ic" />
-        {String(index + 1).padStart(2, "0")} / GROUP
+        {String(index + 1).padStart(2, "0")} / {t("group")}
       </span>
       <h2 id={`g-${g.id}`}>
         <button type="button" className="work-title" onClick={open} aria-haspopup="dialog">
@@ -36,8 +38,8 @@ export function GroupHead({ group: g, index }: { group: ProductGroup; index: num
           <li key={t}>{t}</li>
         ))}
       </ul>
-      <button type="button" className="work-more" onClick={open} aria-haspopup="dialog">
-        What&rsquo;s inside <span aria-hidden="true">&rarr;</span>
+      <button type="button" className="site-btn work-more" onClick={open} aria-haspopup="dialog">
+        {t("inside")} <span className="dir-arrow" aria-hidden="true">&rarr;</span>
       </button>
 
       <dialog
@@ -52,7 +54,7 @@ export function GroupHead({ group: g, index }: { group: ProductGroup; index: num
         }}
       >
         <div className="gd__card glass">
-          <button type="button" className="gd__x" onClick={close} aria-label="Close">
+          <button type="button" className="gd__x" onClick={close} aria-label={t("close")}>
             <svg viewBox="0 0 14 14" fill="none" aria-hidden="true">
               <path d="M2 2l10 10M12 2 2 12" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
             </svg>
@@ -72,7 +74,7 @@ export function GroupHead({ group: g, index }: { group: ProductGroup; index: num
           </ul>
           <p className="gd__note">{g.more.note}</p>
           <NavLink href="/contact" className="site-btn gd__cta">
-            Let&rsquo;s talk
+            {t("cta")}
           </NavLink>
         </div>
       </dialog>
