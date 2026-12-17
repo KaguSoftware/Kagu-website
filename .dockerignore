@@ -1,0 +1,16 @@
+node_modules
+.next
+.git
+.github
+.env*
+!.env.example
+Dockerfile
+.dockerignore
+mobile
+worker
+docs
+supabase
+*.md
+*.tsbuildinfo
+npm-debug.log*
+.vercel
