@@ -50,6 +50,7 @@
   letter-spacing: -0.035em;
   padding: 0.12em 0 0.14em; /* Maname's tall ascenders / deep descenders */
   color: #fff;
+  text-wrap: balance; /* no lone "right." on its own line */
 }
 .ahero__foot {
   display: flex;
@@ -65,11 +66,37 @@
   font-size: clamp(15px, 1.25vw, 18px);
   line-height: 1.5;
   color: rgba(255, 255, 255, 0.64);
+  text-wrap: pretty;
 }
 .ahero__acts {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+/* ---- load sequence: eyebrow, then headline (held a beat), then sub + buttons.
+   Animates the children: the wrapper's opacity/transform belong to the scroll code. ---- */
+@media (prefers-reduced-motion: no-preference) {
+  .ahero__eyebrow,
+  .site .ahero__text h1,
+  .ahero__foot {
+    animation: ahero-in 0.8s var(--ease-out-quint) both;
+  }
+  .ahero__eyebrow {
+    animation-delay: 0.05s;
+  }
+  .site .ahero__text h1 {
+    animation-delay: 0.22s;
+  }
+  .ahero__foot {
+    animation-delay: 0.5s;
+  }
+}
+@keyframes ahero-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
 }
 
 /* ---- small glass readout (no backdrop blur: it sits on the animating canvas) ---- */
