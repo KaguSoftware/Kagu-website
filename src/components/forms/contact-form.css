@@ -20,6 +20,7 @@
   line-height: 1.1;
   padding-block: 0.12em 0.14em;
   font-size: clamp(28px, 3.2vw, 34px);
+  text-wrap: balance;
   transition: opacity 0.3s;
 }
 .cf--done .cf__title {
@@ -118,12 +119,13 @@
   border: 1px solid var(--line);
   border-radius: 14px;
   box-shadow: 0 24px 50px -22px rgba(0, 0, 0, 0.6), 0 6px 16px -8px rgba(0, 0, 0, 0.6);
+  transform-origin: top center;
   animation: cf-select-in 0.16s ease-out;
 }
 @keyframes cf-select-in {
   from {
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateY(-4px) scale(0.98);
   }
 }
 .cf-select__opt {
@@ -219,6 +221,10 @@ textarea.cf__input {
 .cf__send:hover svg {
   transform: translateX(4px);
 }
+.cf__send:active:not(:disabled) {
+  transform: translateY(1px);
+  transition: transform 120ms var(--ease-snap);
+}
 .cf__send:disabled {
   opacity: 0.7;
   cursor: default;
@@ -235,8 +241,12 @@ textarea.cf__input {
   margin: 10px 0 0;
   font-size: 15px;
   color: var(--danger);
+  text-wrap: pretty;
 }
 .cf__fail a {
+  display: inline-block;
+  padding-block: 10px; /* 44px tap height */
+  margin-block: -10px;
   color: var(--ink);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -294,8 +304,13 @@ textarea.cf__input {
 }
 @media (prefers-reduced-motion: reduce) {
   .cf__form,
-  .cf__title {
+  .cf__title,
+  .cf__send svg,
+  .cf-select__chev {
     transition: none;
+  }
+  .cf-select__list {
+    animation: none;
   }
   .cf__mark path {
     stroke-dashoffset: 0;
