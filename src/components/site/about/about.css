@@ -7,12 +7,12 @@
 /* ---- hero ---- */
 .about-hero { display: grid; gap: clamp(20px, 3vw, 32px); padding-block: clamp(40px, 7vw, 88px) clamp(32px, 5vw, 64px); }
 .about-hero .ascii-banner { --aw-max: clamp(104px, 17vw, 240px); }
-.about-lead { margin: 0; color: var(--muted); font-size: clamp(17px, 1.8vw, 20px); }
+.about-lead { margin: 0; color: var(--muted); font-size: clamp(17px, 1.8vw, 20px); line-height: 1.5; max-width: 40ch; text-wrap: balance; }
 .about-logo { width: min(100%, 860px); height: clamp(220px, 36vw, 440px); margin-inline: auto; }
 
 /* ---- mission ---- */
 .about-mission { padding-block: clamp(48px, 8vw, 112px); border-top: 1px solid var(--line); }
-.about-mission blockquote { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 5.4vw, 72px); line-height: 1.16; padding: 0.12em 0 0.14em; letter-spacing: -0.01em; max-width: 22ch; text-wrap: balance; }
+.about-mission blockquote { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 5.4vw, 72px); line-height: 1.16; padding: 0.12em 0 0.14em; letter-spacing: -0.01em; max-width: 22ch; text-wrap: balance; hanging-punctuation: first; }
 .about-mission blockquote::before { content: "\201C"; color: var(--muted); margin-right: 0.05em; }
 .about-mission blockquote::after { content: "\201D"; color: var(--muted); margin-left: 0.02em; }
 
@@ -22,11 +22,11 @@
 .about-principles li { border-radius: 20px; padding: 26px 26px 30px; display: grid; gap: 10px; align-content: start; }
 .about-n { font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; color: var(--muted); }
 .about-principles h2 { margin: 0; font-size: clamp(26px, 2.6vw, 34px); line-height: 1.1; padding: 0.1em 0 0.14em; }
-.about-principles p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.about-principles p { margin: 0; color: var(--muted); font-size: 16px; line-height: 1.6; max-width: 46ch; text-wrap: pretty; }
 
 .about-metrics { list-style: none; margin: 0; padding: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); }
 .about-metrics li { border-radius: 20px; padding: 24px; display: grid; gap: 4px; overflow: hidden; }
-.about-metrics__v { font-family: var(--serif); font-size: clamp(40px, 4.4vw, 60px); line-height: 1.06; padding: 0.12em 0 0.14em; }
+.about-metrics__v { font-variant-numeric: tabular-nums; text-wrap: balance; font-family: var(--serif); font-size: clamp(40px, 4.4vw, 60px); line-height: 1.06; padding: 0.12em 0 0.14em; }
 .about-metrics__l { font-size: 14px; color: var(--muted); }
 .about-metrics .about-metrics__spark { margin-top: 14px; font-size: 13px; line-height: 1; letter-spacing: 0.08em; }
 
