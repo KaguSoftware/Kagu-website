@@ -224,3 +224,36 @@
     padding: 20px 18px 20px 38px;
   }
 }
+
+/* insta-ui: widows, line rhythm, touch target, steady digits */
+.seo-h1,
+.seo-h2,
+.seo-h3,
+.seo-cta__title {
+  text-wrap: balance;
+}
+.seo-lede,
+.seo-p,
+.seo-list li {
+  text-wrap: pretty;
+}
+.seo-lang {
+  position: relative;
+}
+.seo-lang::after {
+  content: '';
+  position: absolute;
+  inset: -14px -8px;
+}
+.seo-table td,
+.seo-table th {
+  font-variant-numeric: tabular-nums;
+}
+.seo-table th:last-child,
+.seo-table td.seo-num {
+  text-align: right;
+  white-space: nowrap;
+}
+.seo-table th:last-child {
+  padding-right: 0;
+}

@@ -217,3 +217,16 @@
   font-size: clamp(36px, 6vw, 64px);
 }
 
+
+/* insta-ui: widows */
+.mk-hero h1,
+.mk-svc__head h2,
+.mk-close h2 {
+  text-wrap: balance;
+}
+.mk-hero p,
+.mk-svc__head p,
+.mk-svc__text,
+.mk-with p {
+  text-wrap: pretty;
+}
