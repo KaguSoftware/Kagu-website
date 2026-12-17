@@ -149,8 +149,8 @@
 }
 .site-sheet__foot a {
   display: inline-block;
-  min-height: 32px;
-  line-height: 32px;
+  min-height: 44px;
+  line-height: 44px;
   letter-spacing: 0.04em;
   text-transform: none;
   font-family: var(--sans);

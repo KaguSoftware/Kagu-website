@@ -55,6 +55,23 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-rendering: optimizeLegibility;
+  font-kerning: normal;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Widows: balance short display lines, avoid single-word last lines in prose. */
+h1, h2, h3, h4, .display {
+  text-wrap: balance;
+}
+p, li, blockquote {
+  text-wrap: pretty;
+}
+
+/* Digits must not jiggle in counters, stats, timers. */
+time, [data-counter], .tabular {
+  font-variant-numeric: tabular-nums;
 }
 
 ::selection {
