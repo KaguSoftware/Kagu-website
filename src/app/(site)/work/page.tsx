@@ -56,7 +56,7 @@ export default async function WorkPage() {
               <li key={c.slug}>
                 <NavLink href={`/work/${c.slug}`} className="work-sheet__tile">
                   <span className="work-sheet__img">
-                    <Image src={src} alt="" fill sizes="(max-width: 700px) 50vw, 220px" style={{ objectFit: c.device === "mobile" ? "contain" : "cover" }} />
+                    <Image src={src} alt="" fill sizes="(max-width: 699px) 180px, 220px" style={{ objectFit: c.device === "mobile" ? "contain" : "cover" }} />
                   </span>
                   <span className="work-sheet__cap">{c.client}</span>
                 </NavLink>
